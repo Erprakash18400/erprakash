@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Periodic Table of Elements</title>
+  <style>
+    :root {
+      /* Dark Theme (Default) */
+      --bg: #090d16;
+      --card-bg: #131c2e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #3b82f6;
+
+      /* Categories */
+      --reactive-nonmetal: #3b82f6;
+      --noble-gas: #a855f7;
+      --alkali-metal: #ef4444;
+      --alkaline-earth-metal: #f97316;
+      --metalloid: #10b981;
+      --halogen: #06b6d4;
+      --post-transition-metal: #14b8a6;
+      --transition-metal: #eab308;
+      --lanthanide: #ec4899;
+      --actinide: #f43f5e;
+      --unknown: #64748b;
+    }
+
+    [data-theme="cyberpunk"] {
+      --bg: #0d0221;
+      --card-bg: #1d0f36;
+      --text: #00f6ff;
+      --text-muted: #ff007f;
+      --border: #2a114d;
+      --accent: #ff007f;
+
+      --reactive-nonmetal: #00f6ff;
+      --noble-gas: #ff007f;
+      --alkali-metal: #ff0055;
+      --alkaline-earth-metal: #ff8800;
+      --metalloid: #00ff66;
+      --halogen: #00d9ff;
+      --post-transition-metal: #00ffa2;
+      --transition-metal: #ffee00;
+      --lanthanide: #ff00aa;
+      --actinide: #ff3300;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+
+      --reactive-nonmetal: #2563eb;
+      --noble-gas: #7c3aed;
+      --alkali-metal: #dc2626;
+      --alkaline-earth-metal: #ea580c;
+      --metalloid: #059669;
+      --halogen: #0891b2;
+      --post-transition-metal: #0d9488;
+      --transition-metal: #ca8a04;
+      --lanthanide: #db2777;
+      --actinide: #e11d48;
+    }
+
+    [data-theme="solarized"] {
+      --bg: #002b36;
+      --card-bg: #073642;
+      --text: #93a1a1;
+      --text-muted: #657b83;
+      --border: #586e75;
+      --accent: #268bd2;
+
+      --reactive-nonmetal: #268bd2;
+      --noble-gas: #6c71c4;
+      --alkali-metal: #dc322f;
+      --alkaline-earth-metal: #cb4b16;
+      --metalloid: #2aa198;
+      --halogen: #2aa198;
+      --post-transition-metal: #859900;
+      --transition-metal: #b58900;
+      --lanthanide: #d33682;
+      --actinide: #dc322f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1300px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--text), var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      width: 180px;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-select, .btn-icon {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-select:hover, .btn-icon:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Category Filter Legend */
+    .legend-container {
+      width: 100%;
+      max-width: 1300px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+    }
+
+    .legend-tag {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-tag .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .legend-tag:hover, .legend-tag.active {
+      border-color: var(--text);
+      transform: scale(1.05);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Periodic Table Container */
+    .table-wrapper {
+      width: 100%;
+      max-width: 1300px;
+      overflow-x: auto;
+      padding: 1rem 0;
+    }
+
+    .periodic-table {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(52px, 1fr));
+      grid-gap: 6px;
+      min-width: 980px;
+    }
+
+    /* Element Card */
+    .element {
+      aspect-ratio: 1;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, opacity 0.3s, border-color 0.2s;
+      position: relative;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .element::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 7px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+
+    .element:hover {
+      transform: scale(1.22) zIndex(20);
+      z-index: 25;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+      border-color: #ffffff;
+    }
+
+    .element.dimmed {
+      opacity: 0.2;
+      filter: grayscale(80%);
+    }
+
+    .element.highlighted {
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      100% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+    }
+
+    .element .number {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .element .symbol {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    .element .name {
+      font-size: 0.55rem;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Category Borders */
+    .element[data-category="reactive-nonmetal"] { border-top: 4px solid var(--reactive-nonmetal); }
+    .element[data-category="noble-gas"] { border-top: 4px solid var(--noble-gas); }
+    .element[data-category="alkali-metal"] { border-top: 4px solid var(--alkali-metal); }
+    .element[data-category="alkaline-earth-metal"] { border-top: 4px solid var(--alkaline-earth-metal); }
+    .element[data-category="metalloid"] { border-top: 4px solid var(--metalloid); }
+    .element[data-category="halogen"] { border-top: 4px solid var(--halogen); }
+    .element[data-category="transition-metal"] { border-top: 4px solid var(--transition-metal); }
+    .element[data-category="post-transition-metal"] { border-top: 4px solid var(--post-transition-metal); }
+    .element[data-category="lanthanide"] { border-top: 4px solid var(--lanthanide); }
+    .element[data-category="actinide"] { border-top: 4px solid var(--actinide); }
+    .element[data-category="unknown"] { border-top: 4px solid var(--unknown); }
+
+    .gap {
+      pointer-events: none;
+    }
+
+    /* Period & Group Labels */
+    .label-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      padding: 1.75rem;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .modal-badge .symbol {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .modal-badge .number {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-title h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .modal-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-transform: capitalize;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .atom-visualizer {
+      width: 100%;
+      height: 140px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    canvas#bohrCanvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-grid-item {
+      background: var(--bg);
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-grid-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .modal-grid-item strong {
+      font-size: 1rem;
+      word-break: break-word;
+    }
+
+    .fact-box {
+      background: rgba(59, 130, 246, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .fact-box strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Temperature Control */
+    .temp-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .temp-control input {
+      width: 100px;
+      accent-color: var(--accent);
+    }
+
+    /* Particle Canvas for Dynamic Effects */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <header>
+    <div class="title-group">
+      <h1>Periodic Table of Elements</h1>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search symbol, name, #...">
+      </div>
+
+      <select class="btn-select" id="themeSelect">
+        <option value="dark">🌙 Dark</option>
+        <option value="cyberpunk">⚡ Cyberpunk</option>
+        <option value="light">☀️ Light</option>
+        <option value="solarized">🌲 Solarized</option>
+      </select>
+
+      <button class="btn-icon" id="soundToggleBtn">🔊 Sound On</button>
+    </div>
+  </header>
+
+  <div class="legend-container" id="legend"></div>
+
+  <div class="table-wrapper">
+    <div class="periodic-table" id="table"></div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <button class="close-btn" id="close-btn">&times;</button>
+      <div class="modal-header">
+        <div class="modal-badge" id="m-badge">
+          <span class="number" id="m-number">1</span>
+          <span class="symbol" id="m-symbol">H</span>
+        </div>
+        <div class="modal-title">
+          <h2 id="m-name">Hydrogen</h2>
+          <p id="m-category">Nonmetal</p>
+        </div>
+      </div>
+
+      <!-- Bohr Atom Model Preview -->
+      <div class="atom-visualizer">
+        <canvas id="bohrCanvas"></canvas>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-grid-item">
+          <span>Atomic Mass</span>
+          <strong id="m-mass">1.008 u</strong>
+        </div>
+        <div class="modal-grid-item">
+          <span>Phase (STP)</span>
+          <strong id="m-phase">Gas</strong>
+        </div>
+        <div class="modal-grid-item">
+          <span>Electron Config</span>
+          <strong id="m-config">1s¹</strong>
+        </div>
+        <div class="modal-grid-item">
+          <span>Discovered By</span>
+          <strong id="m-discoverer">Henry Cavendish</strong>
+        </div>
+        <div class="modal-grid-item">
+          <span>Group / Period</span>
+          <strong id="m-position">1 / 1</strong>
+        </div>
+        <div class="modal-grid-item">
+          <span>Melting / Boiling</span>
+          <strong id="m-temp">-259°C / -252°C</strong>
+        </div>
+      </div>
+
+      <div class="fact-box">
+        <strong>Interesting Fact</strong>
+        <p id="m-fact">Loading fact...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete 118 Elements Dataset
+    const elementsData = [
+      { number: 1, symbol: "H", name: "Hydrogen", mass: "1.008", category: "reactive-nonmetal", phase: "Gas", discoverer: "Henry Cavendish", group: 1, period: 1, col: 1, row: 1, config: "1s¹", shells: [1], melt: 13.99, boil: 20.271, facts: ["Hydrogen makes up roughly 75% of the universe's elemental mass.", "It is the only element that can exist without neutrons in its most common isotope.", "Liquid hydrogen has the lowest density of any liquid."] },
+      { number: 2, symbol: "He", name: "Helium", mass: "4.0026", category: "noble-gas", phase: "Gas", discoverer: "Pierre Janssen", group: 18, period: 1, col: 18, row: 1, config: "1s²", shells: [2], melt: 0.95, boil: 4.222, facts: ["Helium was discovered in the Sun's spectrum before it was found on Earth.", "It is the second most abundant element in the universe.", "Helium never freezes under standard atmospheric pressure."] },
+      { number: 3, symbol: "Li", name: "Lithium", mass: "6.94", category: "alkali-metal", phase: "Solid", discoverer: "Johan August Arfwedson", group: 1, period: 2, col: 1, row: 2, config: "[He] 2s¹", shells: [2, 1], melt: 453.65, boil: 1603, facts: ["Lithium is the least dense metal and can float on water.", "It burns with a striking crimson-red flame.", "Highly prized for high-energy density rechargeable batteries."] },
+      { number: 4, symbol: "Be", name: "Beryllium", mass: "9.0122", category: "alkaline-earth-metal", phase: "Solid", discoverer: "Louis-Nicolas Vauquelin", group: 2, period: 2, col: 2, row: 2, config: "[He] 2s²", shells: [2, 2], melt: 1560, boil: 2742, facts: ["Beryllium is transparent to X-rays, making it ideal for radiation windows.", "Emeralds are green because of trace chromium inside beryllium crystals.", "Despite tasting sweet, beryllium compounds are extremely toxic."] },
+      { number: 5, symbol: "B", name: "Boron", mass: "10.81", category: "metalloid", phase: "Solid", discoverer: "Joseph Louis Gay-Lussac", group: 13, period: 2, col: 13, row: 2, config: "[He] 2s² 2p¹", shells: [2, 3], melt: 2349, boil: 4200, facts: ["Pure boron is a dark crystal nearly as hard as diamond.", "It burns with a distinctive vivid bright green flame.", "Boron is critical in plant cellular wall growth."] },
+      { number: 6, symbol: "C", name: "Carbon", mass: "12.011", category: "reactive-nonmetal", phase: "Solid", discoverer: "Ancient Times", group: 14, period: 2, col: 14, row: 2, config: "[He] 2s² 2p²", shells: [2, 4], melt: 3823, boil: 4300, facts: ["Carbon forms more chemical compounds than all other elements combined.", "Diamonds and graphite are made of identical carbon atoms arranged differently.", "All known life forms on Earth are carbon-based."] },
+      { number: 7, symbol: "N", name: "Nitrogen", mass: "14.007", category: "reactive-nonmetal", phase: "Gas", discoverer: "Daniel Rutherford", group: 15, period: 2, col: 15, row: 2, config: "[He] 2s² 2p³", shells: [2, 5], melt: 63.15, boil: 77.355, facts: ["Nitrogen gas makes up approximately 78% of Earth's atmosphere.", "Titan, Saturn's largest moon, has a nitrogen-dominated atmosphere.", "Liquid nitrogen freezes biological samples almost instantly."] },
+      { number: 8, symbol: "O", name: "Oxygen", mass: "15.999", category: "reactive-nonmetal", phase: "Gas", discoverer: "Joseph Priestley", group: 16, period: 2, col: 16, row: 2, config: "[He] 2s² 2p⁴", shells: [2, 6], melt: 54.36, boil: 90.188, facts: ["Liquid and solid oxygen exhibit a distinct pale blue color.", "Oxygen accounts for almost half of the mass of the Earth's crust.", "It is paramagnetic in its liquid state."] },
+      { number: 9, symbol: "F", name: "Fluorine", mass: "18.998", category: "halogen", phase: "Gas", discoverer: "Henri Moissan", group: 17, period: 2, col: 17, row: 2, config: "[He] 2s² 2p⁵", shells: [2, 7], melt: 53.48, boil: 85.03, facts: ["Fluorine is the most chemically reactive element in existence.", "It can corrode glass, concrete, and even noble gases.", "Hydrofluoric acid made from fluorine requires specialized container materials."] },
+      { number: 10, symbol: "Ne", name: "Neon", mass: "20.180", category: "noble-gas", phase: "Gas", discoverer: "William Ramsay", group: 18, period: 2, col: 18, row: 2, config: "[He] 2s² 2p⁶", shells: [2, 8], melt: 24.56, boil: 27.104, facts: ["Authentic neon signs glow only reddish-orange; other colors use different noble gases.", "Neon is the second lightest noble gas.", "It has no known stable chemical compounds."] },
+      { number: 11, symbol: "Na", name: "Sodium", mass: "22.990", category: "alkali-metal", phase: "Solid", discoverer: "Humphry Davy", group: 1, period: 3, col: 1, row: 3, config: "[Ne] 3s¹", shells: [2, 8, 1], melt: 370.944, boil: 1156, facts: ["Pure sodium metal is soft enough to slice with a butter knife.", "It reacts vigorously when exposed to liquid water.", "Its chemical symbol 'Na' derives from the Latin 'Natrium'."] },
+      { number: 12, symbol: "Mg", name: "Magnesium", mass: "24.305", category: "alkaline-earth-metal", phase: "Solid", discoverer: "Joseph Black", group: 2, period: 3, col: 2, row: 3, config: "[Ne] 3s²", shells: [2, 8, 2], melt: 923, boil: 1363, facts: ["Magnesium ignites easily and burns with an intensely bright white flame.", "It resides at the core of the chlorophyll molecule in plants.", "It is 33% lighter than aluminum."] },
+      { number: 13, symbol: "Al", name: "Aluminum", mass: "26.982", category: "post-transition-metal", phase: "Solid", discoverer: "Hans Christian Ørsted", group: 13, period: 3, col: 13, row: 3, config: "[Ne] 3s² 3p¹", shells: [2, 8, 3], melt: 933.47, boil: 2743, facts: ["Aluminum was once more valuable than gold due to historical extraction complexity.", "It makes up over 8% of Earth's solid crust.", "It can be infinitely recycled without loss of quality."] },
+      { number: 14, symbol: "Si", name: "Silicon", mass: "28.085", category: "metalloid", phase: "Solid", discoverer: "Jöns Jacob Berzelius", group: 14, period: 3, col: 14, row: 3, config: "[Ne] 3s² 3p²", shells: [2, 8, 4], melt: 1687, boil: 3538, facts: ["Silicon is the fundamental semiconductor used in microprocessors.", "Common sand is primarily composed of silicon dioxide.", "It is the second most abundant element in Earth's crust."] },
+      { number: 15, symbol: "P", name: "Phosphorus", mass: "30.974", category: "reactive-nonmetal", phase: "Solid", discoverer: "Hennig Brand", group: 15, period: 3, col: 15, row: 3, config: "[Ne] 3s² 3p³", shells: [2, 8, 5], melt: 317.3, boil: 553.7, facts: ["White phosphorus glows green in dark settings when reacting with oxygen.", "It was isolated by an alchemist attempting to create gold from urine.", "Red phosphorus coats matchbox striking strips."] },
+      { number: 16, symbol: "S", name: "Sulfur", mass: "32.06", category: "reactive-nonmetal", phase: "Solid", discoverer: "Ancient Times", group: 16, period: 3, col: 16, row: 3, config: "[Ne] 3s² 3p⁴", shells: [2, 8, 6], melt: 388.36, boil: 717.8, facts: ["Pure elemental sulfur is completely odorless.", "It burns with a vivid blue flame.", "Historically known in ancient texts as 'brimstone'."] },
+      { number: 17, symbol: "Cl", name: "Chlorine", mass: "35.45", category: "halogen", phase: "Gas", discoverer: "Carl Wilhelm Scheele", group: 17, period: 3, col: 17, row: 3, config: "[Ne] 3s² 3p⁵", shells: [2, 8, 7], melt: 171.6, boil: 239.11, facts: ["Chlorine gas is roughly 2.5 times denser than air.", "Used globally in water treatment to eliminate biological contaminants.", "Gives swimming pools their distinctive aroma when reacting with organic compounds."] },
+      { number: 18, symbol: "Ar", name: "Argon", mass: "39.948", category: "noble-gas", phase: "Gas", discoverer: "Lord Rayleigh & W. Ramsay", group: 18, period: 3, col: 18, row: 3, config: "[Ne] 3s² 3p⁶", shells: [2, 8, 8], melt: 83.81, boil: 87.302, facts: ["Argon is the third most abundant atmospheric gas on Earth.", "Its name originates from Greek 'argos', meaning lazy or inactive.", "Fills incandescent lightbulbs to preserve metal filaments."] },
+      { number: 19, symbol: "K", name: "Potassium", mass: "39.098", category: "alkali-metal", phase: "Solid", discoverer: "Humphry Davy", group: 1, period: 4, col: 1, row: 4, config: "[Ar] 4s¹", shells: [2, 8, 8, 1], melt: 336.7, boil: 1032, facts: ["Bananas contain radioactive potassium-40 in minute safe amounts.", "Soft enough to cut with a plastic knife.", "Burns with a beautiful lilac-colored flame."] },
+      { number: 20, symbol: "Ca", name: "Calcium", mass: "40.078", category: "alkaline-earth-metal", phase: "Solid", discoverer: "Humphry Davy", group: 2, period: 4, col: 2, row: 4, config: "[Ar] 4s²", shells: [2, 8, 8, 2], melt: 1115, boil: 1757, facts: ["Calcium is the fifth most abundant element in the human body.", "Coral reefs consist mostly of calcium carbonate structure.", "Essential for biological bone density and muscular contractions."] },
+      { number: 21, symbol: "Sc", name: "Scandium", mass: "44.956", category: "transition-metal", phase: "Solid", discoverer: "Lars Fredrik Nilson", group: 3, period: 4, col: 3, row: 4, config: "[Ar] 3d¹ 4s²", shells: [2, 8, 9, 2], melt: 1814, boil: 3109, facts: ["Scandium aluminum alloys are used in high-performance aerospace parts.", "It was predicted by Mendeleev as 'ekaboron'."] },
+      { number: 22, symbol: "Ti", name: "Titanium", mass: "47.867", category: "transition-metal", phase: "Solid", discoverer: "William Gregor", group: 4, period: 4, col: 4, row: 4, config: "[Ar] 3d² 4s²", shells: [2, 8, 10, 2], melt: 1941, boil: 3560, facts: ["Titanium is as strong as steel but 45% lighter.", "It is immune to corrosion by seawater and chlorine.", "Named after the Titans of Greek mythology."] },
+      { number: 23, symbol: "V", name: "Vanadium", mass: "50.942", category: "transition-metal", phase: "Solid", discoverer: "Andrés Manuel del Río", group: 5, period: 4, col: 5, row: 4, config: "[Ar] 3d³ 4s²", shells: [2, 8, 11, 2], melt: 2183, boil: 3680, facts: ["Adding vanadium to steel creates ultra-tough alloys used in armor plating.", "Discovered twice independently in 1801 and 1830."] },
+      { number: 24, symbol: "Cr", name: "Chromium", mass: "51.996", category: "transition-metal", phase: "Solid", discoverer: "Louis-Nicolas Vauquelin", group: 6, period: 4, col: 6, row: 4, config: "[Ar] 3d⁵ 4s¹", shells: [2, 8, 13, 1], melt: 2180, boil: 2944, facts: ["Gives stainless steel its shiny, mirror-like corrosion resistance.", "Rubies owe their crimson color to chromium impurities."] },
+      { number: 25, symbol: "Mn", name: "Manganese", mass: "54.938", category: "transition-metal", phase: "Solid", discoverer: "Johan Gottlieb Gahn", group: 7, period: 4, col: 7, row: 4, config: "[Ar] 3d⁵ 4s²", shells: [2, 8, 13, 2], melt: 1519, boil: 2334, facts: ["Essential in steel production to remove oxygen and sulfur impurities.", "Nodules of manganese cover wide areas of the deep ocean floor."] },
+      { number: 26, symbol: "Fe", name: "Iron", mass: "55.845", category: "transition-metal", phase: "Solid", discoverer: "Ancient Times", group: 8, period: 4, col: 8, row: 4, config: "[Ar] 3d⁶ 4s²", shells: [2, 8, 14, 2], melt: 1811, boil: 3134, facts: ["Iron gives human blood its red hue via hemoglobin.", "Earth's core is mostly molten iron and nickel.", "Mars appears red because of surface iron oxide (rust)."] },
+      { number: 27, symbol: "Co", name: "Cobalt", mass: "58.933", category: "transition-metal", phase: "Solid", discoverer: "Georg Brandt", group: 9, period: 4, col: 9, row: 4, config: "[Ar] 3d⁷ 4s²", shells: [2, 8, 15, 2], melt: 1768, boil: 3200, facts: ["Cobalt salts give glass and ceramics a deep blue pigment.", "Named after 'kobold', German mine goblins."] },
+      { number: 28, symbol: "Ni", name: "Nickel", mass: "58.693", category: "transition-metal", phase: "Solid", discoverer: "Axel Fredrik Cronstedt", group: 10, period: 4, col: 10, row: 4, config: "[Ar] 3d⁸ 4s²", shells: [2, 8, 16, 2], melt: 1728, boil: 3186, facts: ["Resists corrosion and is used to coat other metals.", "The US nickel coin is actually 75% copper and 25% nickel."] },
+      { number: 29, symbol: "Cu", name: "Copper", mass: "63.546", category: "transition-metal", phase: "Solid", discoverer: "Ancient Times", group: 11, period: 4, col: 11, row: 4, config: "[Ar] 3d¹⁰ 4s¹", shells: [2, 8, 18, 1], melt: 1357.77, boil: 2835, facts: ["Copper is naturally antimicrobial; copper surfaces eliminate bacteria quickly.", "The Statue of Liberty is green due to copper patina oxidation.", "First metal smelted from ore by humans."] },
+      { number: 30, symbol: "Zn", name: "Zinc", mass: "65.38", category: "transition-metal", phase: "Solid", discoverer: "Andreas Sigismund Marggraf", group: 12, period: 4, col: 12, row: 4, config: "[Ar] 3d¹⁰ 4s²", shells: [2, 8, 18, 2], melt: 692.68, boil: 1180, facts: ["Galvanized steel is coated with zinc to prevent rust.", "Crucial trace element for human immune system function."] },
+      { number: 31, symbol: "Ga", name: "Gallium", mass: "69.723", category: "post-transition-metal", phase: "Solid", discoverer: "Émile Lecoq de Boisbaudran", group: 13, period: 4, col: 13, row: 4, config: "[Ar] 3d¹⁰ 4s² 4p¹", shells: [2, 8, 18, 3], melt: 302.91, boil: 2673, facts: ["Gallium melts at 29.76°C, meaning it can melt in human hands.", "Attacks aluminum metal structures by making them brittle."] },
+      { number: 32, symbol: "Ge", name: "Germanium", mass: "72.630", category: "metalloid", phase: "Solid", discoverer: "Clemens Winkler", group: 14, period: 4, col: 14, row: 4, config: "[Ar] 3d¹⁰ 4s² 4p²", shells: [2, 8, 18, 4], melt: 1211.4, boil: 3106, facts: ["Used in early solid-state transistors and infrared optics.", "Transparent to infrared radiation."] },
+      { number: 33, symbol: "As", name: "Arsenic", mass: "74.922", category: "metalloid", phase: "Solid", discoverer: "Albertus Magnus", group: 15, period: 4, col: 15, row: 4, config: "[Ar] 3d¹⁰ 4s² 4p³", shells: [2, 8, 18, 5], melt: 1090, boil: 887, facts: ["Historically notorious as a discreet poison.", "Used in semiconductor manufacturing (gallium arsenide)."] },
+      { number: 34, symbol: "Se", name: "Selenium", mass: "78.971", category: "reactive-nonmetal", phase: "Solid", discoverer: "Jöns Jacob Berzelius", group: 16, period: 4, col: 16, row: 4, config: "[Ar] 3d¹⁰ 4s² 4p⁴", shells: [2, 8, 18, 6], melt: 494, boil: 958, facts: ["Conducts electricity better when exposed to light (photoconductivity).", "Used in photocopiers and solar cells."] },
+      { number: 35, symbol: "Br", name: "Bromine", mass: "79.904", category: "halogen", phase: "Liquid", discoverer: "Antoine Jérôme Balard", group: 17, period: 4, col: 17, row: 4, config: "[Ar] 3d¹⁰ 4s² 4p⁵", shells: [2, 8, 18, 7], melt: 265.8, boil: 332, facts: ["One of only two elements that are liquid at room temperature.", "Emits a reddish-brown pungent vapor."] },
+      { number: 36, symbol: "Kr", name: "Krypton", mass: "83.798", category: "noble-gas", phase: "Gas", discoverer: "William Ramsay", group: 18, period: 4, col: 18, row: 4, config: "[Ar] 3d¹⁰ 4s² 4p⁶", shells: [2, 8, 18, 8], melt: 115.78, boil: 119.93, facts: ["Used in high-speed photographic flash lamps.", "Glows whitish-green when energized."] },
+      { number: 37, symbol: "Rb", name: "Rubidium", mass: "85.468", category: "alkali-metal", phase: "Solid", discoverer: "Robert Bunsen", group: 1, period: 5, col: 1, row: 5, config: "[Kr] 5s¹", shells: [2, 8, 18, 8, 1], melt: 312.45, boil: 961, facts: ["Ignites spontaneously in air upon contact.", "Used in precision atomic clocks."] },
+      { number: 38, symbol: "Sr", name: "Strontium", mass: "87.62", category: "alkaline-earth-metal", phase: "Solid", discoverer: "William Cruickshank", group: 2, period: 5, col: 2, row: 5, config: "[Kr] 5s²", shells: [2, 8, 18, 8, 2], melt: 1042, boil: 1650, facts: ["Gives emergency flares and fireworks an intense red flame color.", "Strontium-90 is a radioactive fallout isotope."] },
+      { number: 39, symbol: "Y", name: "Yttrium", mass: "88.906", category: "transition-metal", phase: "Solid", discoverer: "Johan Gadolin", group: 3, period: 5, col: 3, row: 5, config: "[Kr] 4d¹ 5s²", shells: [2, 8, 18, 9, 2], melt: 1799, boil: 3203, facts: ["Used in red phosphors for old CRT television displays.", "Named after Ytterby, a village in Sweden."] },
+      { number: 40, symbol: "Zr", name: "Zirconium", mass: "91.224", category: "transition-metal", phase: "Solid", discoverer: "Martin Heinrich Klaproth", group: 4, period: 5, col: 4, row: 5, config: "[Kr] 4d² 5s²", shells: [2, 8, 18, 10, 2], melt: 2128, boil: 4682, facts: ["Cubic zirconia is a synthetic diamond substitute made from zirconium oxide.", "Highly resistant to corrosion by nuclear fuels."] },
+      { number: 41, symbol: "Nb", name: "Niobium", mass: "92.906", category: "transition-metal", phase: "Solid", discoverer: "Charles Hatchett", group: 5, period: 5, col: 5, row: 5, config: "[Kr] 4d⁴ 5s¹", shells: [2, 8, 18, 12, 1], melt: 2750, boil: 5017, facts: ["Superconducting metal used in MRI machine magnets.", "Anodizes into vibrant iridescent colors."] },
+      { number: 42, symbol: "Mo", name: "Molybdenum", mass: "95.95", category: "transition-metal", phase: "Solid", discoverer: "Carl Wilhelm Scheele", group: 6, period: 5, col: 6, row: 5, config: "[Kr] 4d⁵ 5s¹", shells: [2, 8, 18, 13, 1], melt: 2896, boil: 4912, facts: ["Has one of the highest melting points of all pure elements.", "Essential enzyme cofactor for living organisms."] },
+      { number: 43, symbol: "Tc", name: "Technetium", mass: "98", category: "transition-metal", phase: "Solid", discoverer: "Emilio Segrè", group: 7, period: 5, col: 7, row: 5, config: "[Kr] 4d⁵ 5s²", shells: [2, 8, 18, 13, 2], melt: 2430, boil: 4538, facts: ["First artificially created chemical element.", "Widely used in medical diagnostic radioimaging."] },
+      { number: 44, symbol: "Ru", name: "Ruthenium", mass: "101.07", category: "transition-metal", phase: "Solid", discoverer: "Karl Ernst Claus", group: 8, period: 5, col: 8, row: 5, config: "[Kr] 4d⁷ 5s¹", shells: [2, 8, 18, 15, 1], melt: 2607, boil: 4423, facts: ["Rare platinum-group metal resistant to wear.", "Named after Ruthenia, Latin for Russia."] },
+      { number: 45, symbol: "Rh", name: "Rhodium", mass: "102.91", category: "transition-metal", phase: "Solid", discoverer: "William Hyde Wollaston", group: 9, period: 5, col: 9, row: 5, config: "[Kr] 4d⁸ 5s¹", shells: [2, 8, 18, 16, 1], melt: 2237, boil: 3968, facts: ["Extremely valuable precious metal used in automotive catalytic converters.", "Highly reflective finish."] },
+      { number: 46, symbol: "Pd", name: "Palladium", mass: "106.42", category: "transition-metal", phase: "Solid", discoverer: "William Hyde Wollaston", group: 10, period: 5, col: 10, row: 5, config: "[Kr] 4d¹⁰", shells: [2, 8, 18, 18], melt: 1828.05, boil: 3236, facts: ["Can absorb over 900 times its own volume in hydrogen gas.", "Key catalyst in organic chemistry."] },
+      { number: 47, symbol: "Ag", name: "Silver", mass: "107.87", category: "transition-metal", phase: "Solid", discoverer: "Ancient Times", group: 11, period: 5, col: 11, row: 5, config: "[Kr] 4d¹⁰ 5s¹", shells: [2, 8, 18, 18, 1], melt: 1234.93, boil: 2435, facts: ["Silver possesses the highest electrical reflectivity and thermal conductivity of any metal.", "Its symbol 'Ag' comes from 'argentum'."] },
+      { number: 48, symbol: "Cd", name: "Cadmium", mass: "112.41", category: "transition-metal", phase: "Solid", discoverer: "Karl Samuel Leberecht Hermann", group: 12, period: 5, col: 12, row: 5, config: "[Kr] 4d¹⁰ 5s²", shells: [2, 8, 18, 18, 2], melt: 594.22, boil: 1040, facts: ["Toxic heavy metal used in cadmium-pigment paints.", "Historically used in rechargeable NiCd batteries."] },
+      { number: 49, symbol: "In", name: "Indium", mass: "114.82", category: "post-transition-metal", phase: "Solid", discoverer: "Ferdinand Reich", group: 13, period: 5, col: 13, row: 5, config: "[Kr] 4d¹⁰ 5s² 5p¹", shells: [2, 8, 18, 18, 3], melt: 429.75, boil: 2345, facts: ["Indium tin oxide forms transparent conductive coatings for touchscreens.", "Makes a 'screaming' sound when bent."] },
+      { number: 50, symbol: "Sn", name: "Tin", mass: "118.71", category: "post-transition-metal", phase: "Solid", discoverer: "Ancient Times", group: 14, period: 5, col: 14, row: 5, config: "[Kr] 4d¹⁰ 5s² 5p²", shells: [2, 8, 18, 18, 4], melt: 505.08, boil: 2875, facts: ["Combined with copper to create bronze.", "Undergoes 'tin pest' transformation into powder at cold temperatures."] },
+      { number: 51, symbol: "Sb", name: "Antimony", mass: "121.76", category: "metalloid", phase: "Solid", discoverer: "Ancient Times", group: 15, period: 5, col: 15, row: 5, config: "[Kr] 4d¹⁰ 5s² 5p³", shells: [2, 8, 18, 18, 5], melt: 903.78, boil: 1908, facts: ["Expands when it freezes from a liquid state.", "Symbol 'Sb' originates from 'stibium'."] },
+      { number: 52, symbol: "Te", name: "Tellurium", mass: "127.60", category: "metalloid", phase: "Solid", discoverer: "Franz-Joseph Müller von Reichenstein", group: 16, period: 5, col: 16, row: 5, config: "[Kr] 4d¹⁰ 5s² 5p⁴", shells: [2, 8, 18, 18, 6], melt: 722.66, boil: 1261, facts: ["Exposure causes 'tellurium breath' smelling strongly of garlic.", "Extremely rare in Earth's crust."] },
+      { number: 53, symbol: "I", name: "Iodine", mass: "126.90", category: "halogen", phase: "Solid", discoverer: "Bernard Courtois", group: 17, period: 5, col: 17, row: 5, config: "[Kr] 4d¹⁰ 5s² 5p⁵", shells: [2, 8, 18, 18, 7], melt: 386.85, boil: 457.4, facts: ["Sublimes into a deep purple gas when heated.", "Essential nutrient required for thyroid health."] },
+      { number: 54, symbol: "Xe", name: "Xenon", mass: "131.29", category: "noble-gas", phase: "Gas", discoverer: "William Ramsay", group: 18, period: 5, col: 18, row: 5, config: "[Kr] 4d¹⁰ 5s² 5p⁶", shells: [2, 8, 18, 18, 8], melt: 161.4, boil: 165.051, facts: ["Used in ion propulsion thrusters for spacecraft.", "First noble gas discovered to form true chemical compounds."] },
+      { number: 55, symbol: "Cs", name: "Cesium", mass: "132.91", category: "alkali-metal", phase: "Solid", discoverer: "Robert Bunsen", group: 1, period: 6, col: 1, row: 6, config: "[Xe] 6s¹", shells: [2, 8, 18, 18, 8, 1], melt: 301.7, boil: 944, facts: ["Vibration frequency of cesium-133 defines the international standard second.", "Liquid near warm room temperature."] },
+      { number: 56, symbol: "Ba", name: "Barium", mass: "137.33", category: "alkaline-earth-metal", phase: "Solid", discoverer: "Carl Wilhelm Scheele", group: 2, period: 6, col: 2, row: 6, config: "[Xe] 6s²", shells: [2, 8, 18, 18, 8, 2], melt: 1000, boil: 2118, facts: ["Barium sulfate is opaque to X-rays and used in gastrointestinal scans.", "Gives fireworks an apple-green glow."] },
+      
+      // Lanthanides Placeholder in row 6
+      { number: 57, symbol: "La", name: "Lanthanum", mass: "138.91", category: "lanthanide", phase: "Solid", discoverer: "Carl Gustaf Mosander", group: 3, period: 6, col: 3, row: 9, config: "[Xe] 5d¹ 6s²", shells: [2, 8, 18, 19, 9, 2], melt: 1193, boil: 3737, facts: ["Gives name to the lanthanide element series.", "Used in camera lenses for optical clarity."] },
+      { number: 58, symbol: "Ce", name: "Cerium", mass: "140.12", category: "lanthanide", phase: "Solid", discoverer: "Martin Heinrich Klaproth", group: 3, period: 6, col: 4, row: 9, config: "[Xe] 4f¹ 5d¹ 6s²", shells: [2, 8, 18, 19, 9, 2], melt: 1068, boil: 3716, facts: ["Most abundant rare-earth metal.", "Sparks when struck; used in lighter flints."] },
+      { number: 59, symbol: "Pr", name: "Praseodymium", mass: "140.91", category: "lanthanide", phase: "Solid", discoverer: "Carl Auer von Welsbach", group: 3, period: 6, col: 5, row: 9, config: "[Xe] 4f³ 6s²", shells: [2, 8, 18, 21, 8, 2], melt: 1204, boil: 3793, facts: ["Creates yellow glass used in welder goggles."] },
+      { number: 60, symbol: "Nd", name: "Neodymium", mass: "144.24", category: "lanthanide", phase: "Solid", discoverer: "Carl Auer von Welsbach", group: 3, period: 6, col: 6, row: 9, config: "[Xe] 4f⁴ 6s²", shells: [2, 8, 18, 22, 8, 2], melt: 1297, boil: 3347, facts: ["Forms world's strongest permanent magnets (NdFeB)."] },
+      { number: 61, symbol: "Pm", name: "Promethium", mass: "145", category: "lanthanide", phase: "Solid", discoverer: "Jacob A. Marinsky", group: 3, period: 6, col: 7, row: 9, config: "[Xe] 4f⁵ 6s²", shells: [2, 8, 18, 23, 8, 2], melt: 1315, boil: 3273, facts: ["Only radioactive rare earth element.", "Glows in dark blue/green."] },
+      { number: 62, symbol: "Sm", name: "Samarium", mass: "150.36", category: "lanthanide", phase: "Solid", discoverer: "Lecoq de Boisbaudran", group: 3, period: 6, col: 8, row: 9, config: "[Xe] 4f⁶ 6s²", shells: [2, 8, 18, 24, 8, 2], melt: 1345, boil: 2067, facts: ["Used in heat-resistant magnets and cancer therapies."] },
+      { number: 63, symbol: "Eu", name: "Europium", mass: "151.96", category: "lanthanide", phase: "Solid", discoverer: "Eugène-Anatole Demarçay", group: 3, period: 6, col: 9, row: 9, config: "[Xe] 4f⁷ 6s²", shells: [2, 8, 18, 25, 8, 2], melt: 1099, boil: 1802, facts: ["Most reactive lanthanide metal.", "Used in anti-counterfeiting phosphors on Euro banknotes."] },
+      { number: 64, symbol: "Gd", name: "Gadolinium", mass: "157.25", category: "lanthanide", phase: "Solid", discoverer: "Jean Charles Galissard de Marignac", group: 3, period: 6, col: 10, row: 9, config: "[Xe] 4f⁷ 5d¹ 6s²", shells: [2, 8, 18, 25, 9, 2], melt: 1585, boil: 3523, facts: ["Used as contrast agent in MRI medical scans."] },
+      { number: 65, symbol: "Tb", name: "Terbium", mass: "158.93", category: "lanthanide", phase: "Solid", discoverer: "Carl Gustaf Mosander", group: 3, period: 6, col: 11, row: 9, config: "[Xe] 4f⁹ 6s²", shells: [2, 8, 18, 27, 8, 2], melt: 1629, boil: 3503, facts: ["Gives green phosphors to smartphone screens."] },
+      { number: 66, symbol: "Dy", name: "Dysprosium", mass: "162.50", category: "lanthanide", phase: "Solid", discoverer: "Lecoq de Boisbaudran", group: 3, period: 6, col: 12, row: 9, config: "[Xe] 4f¹⁰ 6s²", shells: [2, 8, 18, 28, 8, 2], melt: 1680, boil: 2840, facts: ["Name comes from Greek 'dysprositos' meaning hard to get."] },
+      { number: 67, symbol: "Ho", name: "Holmium", mass: "164.93", category: "lanthanide", phase: "Solid", discoverer: "Marc Delafontaine", group: 3, period: 6, col: 13, row: 9, config: "[Xe] 4f¹¹ 6s²", shells: [2, 8, 18, 29, 8, 2], melt: 1734, boil: 2993, facts: ["Has highest magnetic strength of any element."] },
+      { number: 68, symbol: "Er", name: "Erbium", mass: "167.26", category: "lanthanide", phase: "Solid", discoverer: "Carl Gustaf Mosander", group: 3, period: 6, col: 14, row: 9, config: "[Xe] 4f¹² 6s²", shells: [2, 8, 18, 30, 8, 2], melt: 1802, boil: 3141, facts: ["Amplifies signal in fiber optic glass cables."] },
+      { number: 69, symbol: "Tm", name: "Thulium", mass: "168.93", category: "lanthanide", phase: "Solid", discoverer: "Per Teodor Cleve", group: 3, period: 6, col: 15, row: 9, config: "[Xe] 4f¹³ 6s²", shells: [2, 8, 18, 31, 8, 2], melt: 1818, boil: 2223, facts: ["Least abundant stable lanthanide metal."] },
+      { number: 70, symbol: "Yb", name: "Ytterbium", mass: "173.05", category: "lanthanide", phase: "Solid", discoverer: "Jean Charles Galissard de Marignac", group: 3, period: 6, col: 16, row: 9, config: "[Xe] 4f¹⁴ 6s²", shells: [2, 8, 18, 32, 8, 2], melt: 1097, boil: 1469, facts: ["Used in ultra-precise atomic clocks."] },
+      { number: 71, symbol: "Lu", name: "Lutetium", mass: "174.97", category: "lanthanide", phase: "Solid", discoverer: "Georges Urbain", group: 3, period: 6, col: 17, row: 9, config: "[Xe] 4f¹⁴ 5d¹ 6s²", shells: [2, 8, 18, 32, 9, 2], melt: 1925, boil: 3675, facts: ["Densest and hardest of all lanthanide elements."] },
+
+      { number: 72, symbol: "Hf", name: "Hafnium", mass: "178.49", category: "transition-metal", phase: "Solid", discoverer: "Dirk Coster", group: 4, period: 6, col: 4, row: 6, config: "[Xe] 4f¹⁴ 5d² 6s²", shells: [2, 8, 18, 32, 10, 2], melt: 2506, boil: 4876, facts: ["Used in nuclear control rods due to high neutron absorption."] },
+      { number: 73, symbol: "Ta", name: "Tantalum", mass: "180.95", category: "transition-metal", phase: "Solid", discoverer: "Anders Gustaf Ekeberg", group: 5, period: 6, col: 5, row: 6, config: "[Xe] 4f¹⁴ 5d³ 6s²", shells: [2, 8, 18, 32, 11, 2], melt: 3290, boil: 5731, facts: ["Essential for compact capacitors in mobile phones."] },
+      { number: 74, symbol: "W", name: "Tungsten", mass: "183.84", category: "transition-metal", phase: "Solid", discoverer: "Carl Wilhelm Scheele", group: 6, period: 6, col: 6, row: 6, config: "[Xe] 4f¹⁴ 5d⁴ 6s²", shells: [2, 8, 18, 32, 12, 2], melt: 3695, boil: 6203, facts: ["Highest melting point of all metallic elements (3422°C)."] },
+      { number: 75, symbol: "Re", name: "Rhenium", mass: "186.21", category: "transition-metal", phase: "Solid", discoverer: "Masataka Ogawa", group: 7, period: 6, col: 7, row: 6, config: "[Xe] 4f¹⁴ 5d⁵ 6s²", shells: [2, 8, 18, 32, 13, 2], melt: 3459, boil: 5869, facts: ["One of the rarest elements in Earth's crust."] },
+      { number: 76, symbol: "Os", name: "Osmium", mass: "190.23", category: "transition-metal", phase: "Solid", discoverer: "Smithson Tennant", group: 8, period: 6, col: 8, row: 6, config: "[Xe] 4f¹⁴ 5d⁶ 6s²", shells: [2, 8, 18, 32, 14, 2], melt: 3306, boil: 5285, facts: ["Densest naturally occurring element on Earth."] },
+      { number: 77, symbol: "Ir", name: "Iridium", mass: "192.22", category: "transition-metal", phase: "Solid", discoverer: "Smithson Tennant", group: 9, period: 6, col: 9, row: 6, config: "[Xe] 4f¹⁴ 5d⁷ 6s²", shells: [2, 8, 18, 32, 15, 2], melt: 2719, boil: 4403, facts: ["Most corrosion-resistant metal known; tied to asteroid impacts."] },
+      { number: 78, symbol: "Pt", name: "Platinum", mass: "195.08", category: "transition-metal", phase: "Solid", discoverer: "Antonio de Ulloa", group: 10, period: 6, col: 10, row: 6, config: "[Xe] 4f¹⁴ 5d⁹ 6s¹", shells: [2, 8, 18, 32, 17, 1], melt: 2041.4, boil: 4098, facts: ["Extremely unreactive precious metal used in jewelry and laboratory equipment."] },
+      { number: 79, symbol: "Au", name: "Gold", mass: "196.97", category: "transition-metal", phase: "Solid", discoverer: "Ancient Times", group: 11, period: 6, col: 11, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s¹", shells: [2, 8, 18, 32, 18, 1], melt: 1337.33, boil: 3243, facts: ["All gold ever mined could fit in a 21m cube.", "Edible, extremely malleable."] },
+      { number: 80, symbol: "Hg", name: "Mercury", mass: "200.59", category: "transition-metal", phase: "Liquid", discoverer: "Ancient Times", group: 12, period: 6, col: 12, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s²", shells: [2, 8, 18, 32, 18, 2], melt: 234.32, boil: 629.88, facts: ["Only metallic element liquid at standard conditions.", "Known as quicksilver."] },
+      { number: 81, symbol: "Tl", name: "Thallium", mass: "204.38", category: "post-transition-metal", phase: "Solid", discoverer: "William Crookes", group: 13, period: 6, col: 13, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹", shells: [2, 8, 18, 32, 18, 3], melt: 577, boil: 1746, facts: ["Historically used as a odorless, tasteless poison."] },
+      { number: 82, symbol: "Pb", name: "Lead", mass: "207.2", category: "post-transition-metal", phase: "Solid", discoverer: "Ancient Times", group: 14, period: 6, col: 14, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²", shells: [2, 8, 18, 32, 18, 4], melt: 600.61, boil: 2022, facts: ["Heavy dense metal used as radiation shield.", "Dense toxic cumulative poison."] },
+      { number: 83, symbol: "Bi", name: "Bismuth", mass: "208.98", category: "post-transition-metal", phase: "Solid", discoverer: "Claude François Geoffroy", group: 15, period: 6, col: 15, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³", shells: [2, 8, 18, 32, 18, 5], melt: 544.7, boil: 1837, facts: ["Forms striking rainbow-colored geometric crystals.", "Active ingredient in Pepto-Bismol."] },
+      { number: 84, symbol: "Po", name: "Polonium", mass: "209", category: "post-transition-metal", phase: "Solid", discoverer: "Marie & Pierre Curie", group: 16, period: 6, col: 16, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴", shells: [2, 8, 18, 32, 18, 6], melt: 527, boil: 1235, facts: ["Highly intense radioactive element named after Poland."] },
+      { number: 85, symbol: "At", name: "Astatine", mass: "210", category: "halogen", phase: "Solid", discoverer: "Dale R. Corson", group: 17, period: 6, col: 17, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵", shells: [2, 8, 18, 32, 18, 7], melt: 575, boil: 610, facts: ["Rarest naturally occurring element on Earth crust (<30g total)."] },
+      { number: 86, symbol: "Rn", name: "Radon", mass: "222", category: "noble-gas", phase: "Gas", discoverer: "Friedrich Ernst Dorn", group: 18, period: 6, col: 18, row: 6, config: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶", shells: [2, 8, 18, 32, 18, 8], melt: 202, boil: 211.5, facts: ["Colorless radioactive gas leaking naturally from granite rocks."] },
+      { number: 87, symbol: "Fr", name: "Francium", mass: "223", category: "alkali-metal", phase: "Solid", discoverer: "Marguerite Perey", group: 1, period: 7, col: 1, row: 7, config: "[Rn] 7s¹", shells: [2, 8, 18, 32, 18, 8, 1], melt: 300, boil: 950, facts: ["Second rarest element in Earth's crust."] },
+      { number: 88, symbol: "Ra", name: "Radium", mass: "226", category: "alkaline-earth-metal", phase: "Solid", discoverer: "Marie & Pierre Curie", group: 2, period: 7, col: 2, row: 7, config: "[Rn] 7s²", shells: [2, 8, 18, 32, 18, 8, 2], melt: 973, boil: 2010, facts: ["Formerly used in self-luminous glow-in-dark watch dials."] },
+
+      // Actinides Placeholder in row 7
+      { number: 89, symbol: "Ac", name: "Actinium", mass: "227", category: "actinide", phase: "Solid", discoverer: "André-Louis Debierne", group: 3, period: 7, col: 3, row: 10, config: "[Rn] 6d¹ 7s²", shells: [2, 8, 18, 32, 18, 9, 2], melt: 1323, boil: 3473, facts: ["Glows blue in dark due to intense radioactivity."] },
+      { number: 90, symbol: "Th", name: "Thorium", mass: "232.04", category: "actinide", phase: "Solid", discoverer: "Jöns Jacob Berzelius", group: 3, period: 7, col: 4, row: 10, config: "[Rn] 6d² 7s²", shells: [2, 8, 18, 32, 18, 10, 2], melt: 2023, boil: 5061, facts: ["Potential clean nuclear power alternative fuel source."] },
+      { number: 91, symbol: "Pa", name: "Protactinium", mass: "231.04", category: "actinide", phase: "Solid", discoverer: "Kasimir Fajans", group: 3, period: 7, col: 5, row: 10, config: "[Rn] 5f² 6d¹ 7s²", shells: [2, 8, 18, 32, 20, 9, 2], melt: 1841, boil: 4300, facts: ["Dense radioactive toxic element."] },
+      { number: 92, symbol: "U", name: "Uranium", mass: "238.03", category: "actinide", phase: "Solid", discoverer: "Martin Heinrich Klaproth", group: 3, period: 7, col: 6, row: 10, config: "[Rn] 5f³ 6d¹ 7s²", shells: [2, 8, 18, 32, 21, 9, 2], melt: 1405.3, boil: 4404, facts: ["Primary fuel source for commercial nuclear reactors."] },
+      { number: 93, symbol: "Np", name: "Neptunium", mass: "237", category: "actinide", phase: "Solid", discoverer: "Edwin McMillan", group: 3, period: 7, col: 7, row: 10, config: "[Rn] 5f⁴ 6d¹ 7s²", shells: [2, 8, 18, 32, 22, 9, 2], melt: 912, boil: 4273, facts: ["First transuranic element produced synthetically."] },
+      { number: 94, symbol: "Pu", name: "Plutonium", mass: "244", category: "actinide", phase: "Solid", discoverer: "Glenn T. Seaborg", group: 3, period: 7, col: 8, row: 10, config: "[Rn] 5f⁶ 7s²", shells: [2, 8, 18, 32, 24, 8, 2], melt: 912.5, boil: 3505, facts: ["Powers deep space probes like Voyager via RTG decay heat."] },
+      { number: 95, symbol: "Am", name: "Americium", mass: "243", category: "actinide", phase: "Solid", discoverer: "Glenn T. Seaborg", group: 3, period: 7, col: 9, row: 10, config: "[Rn] 5f⁷ 7s²", shells: [2, 8, 18, 32, 25, 8, 2], melt: 1449, boil: 2880, facts: ["Used in household ionization smoke detectors."] },
+      { number: 96, symbol: "Cm", name: "Curium", mass: "247", category: "actinide", phase: "Solid", discoverer: "Glenn T. Seaborg", group: 3, period: 7, col: 10, row: 10, config: "[Rn] 5f⁷ 6d¹ 7s²", shells: [2, 8, 18, 32, 25, 9, 2], melt: 1613, boil: 3383, facts: ["Named after Marie & Pierre Curie."] },
+      { number: 97, symbol: "Bk", name: "Berkelium", mass: "247", category: "actinide", phase: "Solid", discoverer: "Lawrence Berkeley Lab", group: 3, period: 7, col: 11, row: 10, config: "[Rn] 5f⁹ 7s²", shells: [2, 8, 18, 32, 27, 8, 2], melt: 1259, boil: 2900, facts: ["Named after Berkeley, California."] },
+      { number: 98, symbol: "Cf", name: "Californium", mass: "251", category: "actinide", phase: "Solid", discoverer: "Lawrence Berkeley Lab", group: 3, period: 7, col: 12, row: 10, config: "[Rn] 5f¹⁰ 7s²", shells: [2, 8, 18, 32, 28, 8, 2], melt: 1173, boil: 1743, facts: ["Strong neutron emitter used to start nuclear reactors."] },
+      { number: 99, symbol: "Es", name: "Einsteinium", mass: "252", category: "actinide", phase: "Solid", discoverer: "Albert Ghiorso", group: 3, period: 7, col: 13, row: 10, config: "[Rn] 5f¹¹ 7s²", shells: [2, 8, 18, 32, 29, 8, 2], melt: 1133, boil: 1269, facts: ["Discovered in debris of first hydrogen bomb explosion."] },
+      { number: 100, symbol: "Fm", name: "Fermium", mass: "257", category: "actinide", phase: "Solid", discoverer: "Albert Ghiorso", group: 3, period: 7, col: 14, row: 10, config: "[Rn] 5f¹² 7s²", shells: [2, 8, 18, 32, 30, 8, 2], melt: 1800, boil: 0, facts: ["Named after Enrico Fermi."] },
+      { number: 101, symbol: "Md", name: "Mendelevium", mass: "258", category: "actinide", phase: "Solid", discoverer: "Albert Ghiorso", group: 3, period: 7, col: 15, row: 10, config: "[Rn] 5f¹³ 7s²", shells: [2, 8, 18, 32, 31, 8, 2], melt: 1100, boil: 0, facts: ["Named after Dmitri Mendeleev, father of periodic table."] },
+      { number: 102, symbol: "No", name: "Nobelium", mass: "259", category: "actinide", phase: "Solid", discoverer: "Joint Inst Nuclear Research", group: 3, period: 7, col: 16, row: 10, config: "[Rn] 5f¹⁴ 7s²", shells: [2, 8, 18, 32, 32, 8, 2], melt: 1100, boil: 0, facts: ["Named after Alfred Nobel."] },
+      { number: 103, symbol: "Lr", name: "Lawrencium", mass: "266", category: "actinide", phase: "Solid", discoverer: "Lawrence Berkeley Lab", group: 3, period: 7, col: 17, row: 10, config: "[Rn] 5f¹⁴ 7s² 7p¹", shells: [2, 8, 18, 32, 32, 8, 3], melt: 1900, boil: 0, facts: ["Named after Ernest Lawrence."] },
+
+      { number: 104, symbol: "Rf", name: "Rutherfordium", mass: "267", category: "transition-metal", phase: "Synthetic", discoverer: "JINR / LBNL", group: 4, period: 7, col: 4, row: 7, config: "[Rn] 5f¹⁴ 6d² 7s²", shells: [2, 8, 18, 32, 32, 10, 2], melt: 2400, boil: 5800, facts: ["Synthetic radioactive superheavy element."] },
+      { number: 105, symbol: "Db", name: "Dubnium", mass: "268", category: "transition-metal", phase: "Synthetic", discoverer: "JINR / LBNL", group: 5, period: 7, col: 5, row: 7, config: "[Rn] 5f¹⁴ 6d³ 7s²", shells: [2, 8, 18, 32, 32, 11, 2], melt: 0, boil: 0, facts: ["Named after Dubna, Russia."] },
+      { number: 106, symbol: "Sg", name: "Seaborgium", mass: "269", category: "transition-metal", phase: "Synthetic", discoverer: "LBNL", group: 6, period: 7, col: 6, row: 7, config: "[Rn] 5f¹⁴ 6d⁴ 7s²", shells: [2, 8, 18, 32, 32, 12, 2], melt: 0, boil: 0, facts: ["Named after Glenn Seaborg."] },
+      { number: 107, symbol: "Bh", name: "Bohrium", mass: "270", category: "transition-metal", phase: "Synthetic", discoverer: "GSI Helmholtzzentrum", group: 7, period: 7, col: 7, row: 7, config: "[Rn] 5f¹⁴ 6d⁵ 7s²", shells: [2, 8, 18, 32, 32, 13, 2], melt: 0, boil: 0, facts: ["Named after Niels Bohr."] },
+      { number: 108, symbol: "Hs", name: "Hassium", mass: "269", category: "transition-metal", phase: "Synthetic", discoverer: "GSI Helmholtzzentrum", group: 8, period: 7, col: 8, row: 7, config: "[Rn] 5f¹⁴ 6d⁶ 7s²", shells: [2, 8, 18, 32, 32, 14, 2], melt: 0, boil: 0, facts: ["Named after German state of Hesse."] },
+      { number: 109, symbol: "Mt", name: "Meitnerium", mass: "278", category: "unknown", phase: "Synthetic", discoverer: "GSI Helmholtzzentrum", group: 9, period: 7, col: 9, row: 7, config: "[Rn] 5f¹⁴ 6d⁷ 7s²", shells: [2, 8, 18, 32, 32, 15, 2], melt: 0, boil: 0, facts: ["Named after Lise Meitner."] },
+      { number: 110, symbol: "Ds", name: "Darmstadtium", mass: "281", category: "unknown", phase: "Synthetic", discoverer: "GSI Helmholtzzentrum", group: 10, period: 7, col: 10, row: 7, config: "[Rn] 5f¹⁴ 6d⁸ 7s²", shells: [2, 8, 18, 32, 32, 16, 2], melt: 0, boil: 0, facts: ["Discovered in Darmstadt, Germany."] },
+      { number: 111, symbol: "Rg", name: "Roentgenium", mass: "282", category: "unknown", phase: "Synthetic", discoverer: "GSI Helmholtzzentrum", group: 11, period: 7, col: 11, row: 7, config: "[Rn] 5f¹⁴ 6d⁹ 7s²", shells: [2, 8, 18, 32, 32, 17, 2], melt: 0, boil: 0, facts: ["Named after Wilhelm Röntgen."] },
+      { number: 112, symbol: "Cn", name: "Copernicium", mass: "285", category: "transition-metal", phase: "Synthetic", discoverer: "GSI Helmholtzzentrum", group: 12, period: 7, col: 12, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s²", shells: [2, 8, 18, 32, 32, 18, 2], melt: 0, boil: 0, facts: ["Named after Nicolaus Copernicus."] },
+      { number: 113, symbol: "Nh", name: "Nihonium", mass: "286", category: "unknown", phase: "Synthetic", discoverer: "RIKEN", group: 13, period: 7, col: 13, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹", shells: [2, 8, 18, 32, 32, 18, 3], melt: 0, boil: 0, facts: ["First element discovered in Asia (Japan)."] },
+      { number: 114, symbol: "Fl", name: "Flerovium", mass: "289", category: "post-transition-metal", phase: "Synthetic", discoverer: "JINR", group: 14, period: 7, col: 14, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²", shells: [2, 8, 18, 32, 32, 18, 4], melt: 0, boil: 0, facts: ["Named after Flerov Lab of Nuclear Reactions."] },
+      { number: 115, symbol: "Mc", name: "Moscovium", mass: "290", category: "unknown", phase: "Synthetic", discoverer: "JINR / LLNL", group: 15, period: 7, col: 15, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³", shells: [2, 8, 18, 32, 32, 18, 5], melt: 0, boil: 0, facts: ["Named after Moscow region."] },
+      { number: 116, symbol: "Lv", name: "Livermorium", mass: "293", category: "unknown", phase: "Synthetic", discoverer: "JINR / LLNL", group: 16, period: 7, col: 16, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴", shells: [2, 8, 18, 32, 32, 18, 6], melt: 0, boil: 0, facts: ["Named after Lawrence Livermore National Lab."] },
+      { number: 117, symbol: "Ts", name: "Tennessine", mass: "294", category: "unknown", phase: "Synthetic", discoverer: "JINR / ORNL", group: 17, period: 7, col: 17, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵", shells: [2, 8, 18, 32, 32, 18, 7], melt: 0, boil: 0, facts: ["Named after US state of Tennessee."] },
+      { number: 118, symbol: "Og", name: "Oganesson", mass: "294", category: "unknown", phase: "Synthetic", discoverer: "JINR / LLNL", group: 18, period: 7, col: 18, row: 7, config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶", shells: [2, 8, 18, 32, 32, 18, 8], melt: 0, boil: 0, facts: ["Heaviest element in the periodic table. Named after Yuri Oganessian."] }
+    ];
+
+    const categoryLabels = {
+      "reactive-nonmetal": "Reactive Nonmetals",
+      "noble-gas": "Noble Gases",
+      "alkali-metal": "Alkali Metals",
+      "alkaline-earth-metal": "Alkaline Earth Metals",
+      "metalloid": "Metalloids",
+      "halogen": "Halogens",
+      "post-transition-metal": "Post-Transition Metals",
+      "transition-metal": "Transition Metals",
+      "lanthanide": "Lanthanides",
+      "actinide": "Actinides",
+      "unknown": "Unknown Properties"
+    };
+
+    // DOM Elements
+    const table = document.getElementById("table");
+    const legendContainer = document.getElementById("legend");
+    const searchInput = document.getElementById("searchInput");
+    const themeSelect = document.getElementById("themeSelect");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    
+    const modalOverlay = document.getElementById("modal-overlay");
+    const closeBtn = document.getElementById("close-btn");
+
+    const mBadge = document.getElementById("m-badge");
+    const mNumber = document.getElementById("m-number");
+    const mSymbol = document.getElementById("m-symbol");
+    const mName = document.getElementById("m-name");
+    const mCategory = document.getElementById("m-category");
+    const mMass = document.getElementById("m-mass");
+    const mPhase = document.getElementById("m-phase");
+    const mConfig = document.getElementById("m-config");
+    const mDiscoverer = document.getElementById("m-discoverer");
+    const mPosition = document.getElementById("m-position");
+    const mTemp = document.getElementById("m-temp");
+    const mFact = document.getElementById("m-fact");
+
+    let soundEnabled = true;
+    let activeFilter = null;
+    let activeElement = null;
+    let bohrAnimId = null;
+
+    // Web Audio Synthesizer for UI sound effects
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playPopSound(freq = 400, type = 'sine') {
+      if (!soundEnabled) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.3, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } catch (e) {}
+    }
+
+    // Particle Burst System
+    const fxCanvas = document.getElementById("fxCanvas");
+    const ctx = fxCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createParticleBurst(x, y, color) {
+      for (let i = 0; i < 20; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: Math.random() * 4 + 2,
+          color: color,
+          alpha: 1,
+          decay: Math.random() * 0.03 + 0.02
+        });
+      }
+    }
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(renderParticles);
+    }
+    renderParticles();
+
+    // Render Category Legend
+    function renderLegend() {
+      legendContainer.innerHTML = "";
+      Object.keys(categoryLabels).forEach(catKey => {
+        const tag = document.createElement("div");
+        tag.className = "legend-tag";
+        tag.dataset.category = catKey;
+
+        const dot = document.createElement("span");
+        dot.className = "color-dot";
+        dot.style.backgroundColor = `var(--${catKey})`;
+
+        tag.appendChild(dot);
+        tag.appendChild(document.createTextNode(categoryLabels[catKey]));
+
+        tag.addEventListener("click", () => {
+          playPopSound(500);
+          if (activeFilter === catKey) {
+            activeFilter = null;
+            document.querySelectorAll(".legend-tag").forEach(t => t.classList.remove("active"));
+          } else {
+            activeFilter = catKey;
+            document.querySelectorAll(".legend-tag").forEach(t => t.classList.remove("active"));
+            tag.classList.add("active");
+          }
+          filterElements();
+        });
+
+        legendContainer.appendChild(tag);
+      });
+    }
+
+    // Render Grid
+    function renderTable() {
+      table.innerHTML = "";
+
+      // Layout Map Matrix (10 rows, 18 cols)
+      const map = Array.from({ length: 10 }, () => Array(18).fill(null));
+
+      elementsData.forEach(el => {
+        map[el.row - 1][el.col - 1] = el;
+      });
+
+      map.forEach((row, rIdx) => {
+        row.forEach((cell, cIdx) => {
+          if (cell) {
+            const div = document.createElement("div");
+            div.className = `element`;
+            div.dataset.category = cell.category;
+            div.dataset.number = cell.number;
+            div.dataset.symbol = cell.symbol.toLowerCase();
+            div.dataset.name = cell.name.toLowerCase();
+
+            div.innerHTML = `
+              <span class="number">${cell.number}</span>
+              <span class="symbol">${cell.symbol}</span>
+              <span class="name">${cell.name}</span>
+            `;
+
+            div.addEventListener("click", (e) => {
+              playPopSound(650, 'triangle');
+              const rect = div.getBoundingClientRect();
+              const catColor = getComputedStyle(document.body).getPropertyValue(`--${cell.category}`).trim() || '#3b82f6';
+              createParticleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, catColor);
+              openModal(cell);
+            });
+
+            table.appendChild(div);
+          } else {
+            const gap = document.createElement("div");
+            gap.className = "gap";
+            table.appendChild(gap);
+          }
+        });
+      });
+    }
+
+    // Filter Logic
+    function filterElements() {
+      const query = searchInput.value.trim().toLowerCase();
+      const elementNodes = document.querySelectorAll(".element");
+
+      elementNodes.forEach(node => {
+        const num = node.dataset.number;
+        const sym = node.dataset.symbol;
+        const name = node.dataset.name;
+        const cat = node.dataset.category;
+
+        const matchesSearch = !query || num.includes(query) || sym.includes(query) || name.includes(query);
+        const matchesCategory = !activeFilter || cat === activeFilter;
+
+        if (matchesSearch && matchesCategory) {
+          node.classList.remove("dimmed");
+          if (query && (sym === query || name === query || num === query)) {
+            node.classList.add("highlighted");
+          } else {
+            node.classList.remove("highlighted");
+          }
+        } else {
+          node.classList.add("dimmed");
+          node.classList.remove("highlighted");
+        }
+      });
+    }
+
+    // Bohr Electron Shell Visualizer
+    function drawBohrModel(shells) {
+      const canvas = document.getElementById("bohrCanvas");
+      const bCtx = canvas.getContext("2d");
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const maxRadius = Math.min(centerX, centerY) - 15;
+      const shellCount = shells.length;
+
+      let angleOffset = 0;
+
+      function render() {
+        bCtx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw Nucleus
+        bCtx.beginPath();
+        bCtx.arc(centerX, centerY, 10, 0, Math.PI * 2);
+        bCtx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#3b82f6';
+        bCtx.fill();
+
+        // Draw Shells & Electrons
+        shells.forEach((count, i) => {
+          const radius = ((i + 1) / shellCount) * maxRadius + 8;
+          
+          // Shell Orbit Circle
+          bCtx.beginPath();
+          bCtx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+          bCtx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+          bCtx.lineWidth = 1;
+          bCtx.setLineDash([3, 3]);
+          bCtx.stroke();
+          bCtx.setLineDash([]);
+
+          // Electrons along orbit
+          for (let e = 0; e < count; e++) {
+            const angle = angleOffset * (i % 2 === 0 ? 1 : -1) + (e * (Math.PI * 2 / count));
+            const ex = centerX + Math.cos(angle) * radius;
+            const ey = centerY + Math.sin(angle) * radius;
+
+            bCtx.beginPath();
+            bCtx.arc(ex, ey, 3.5, 0, Math.PI * 2);
+            bCtx.fillStyle = '#ffffff';
+            bCtx.shadowColor = '#3b82f6';
+            bCtx.shadowBlur = 6;
+            bCtx.fill();
+            bCtx.shadowBlur = 0;
+          }
+        });
+
+        angleOffset += 0.015;
+        bohrAnimId = requestAnimationFrame(render);
+      }
+
+      if (bohrAnimId) cancelAnimationFrame(bohrAnimId);
+      render();
+    }
+
+    // Modal Handlers
+    function openModal(element) {
+      activeElement = element;
+      mNumber.textContent = element.number;
+      mSymbol.textContent = element.symbol;
+      mName.textContent = element.name;
+      mCategory.textContent = categoryLabels[element.category] || element.category;
+      mMass.textContent = `${element.mass} u`;
+      mPhase.textContent = element.phase;
+      mConfig.textContent = element.config || "N/A";
+      mDiscoverer.textContent = element.discoverer;
+      mPosition.textContent = `Group ${element.group}, Period ${element.period}`;
+      
+      const meltStr = element.melt ? `${Math.round(element.melt - 273.15)}°C` : 'N/A';
+      const boilStr = element.boil ? `${Math.round(element.boil - 273.15)}°C` : 'N/A';
+      mTemp.textContent = `${meltStr} / ${boilStr}`;
+
+      const randomFact = element.facts[Math.floor(Math.random() * element.facts.length)];
+      mFact.textContent = randomFact;
+
+      modalOverlay.classList.add("active");
+      
+      // Render Bohr Model
+      setTimeout(() => {
+        drawBohrModel(element.shells || [1]);
+      }, 50);
+    }
+
+    closeBtn.addEventListener("click", () => {
+      playPopSound(300);
+      modalOverlay.classList.remove("active");
+      if (bohrAnimId) cancelAnimationFrame(bohrAnimId);
+    });
+
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) {
+        playPopSound(300);
+        modalOverlay.classList.remove("active");
+        if (bohrAnimId) cancelAnimationFrame(bohrAnimId);
+      }
+    });
+
+    // Theme Selector
+    themeSelect.addEventListener("change", (e) => {
+      const theme = e.target.value;
+      if (theme === "dark") {
+        document.body.removeAttribute("data-theme");
+      } else {
+        document.body.setAttribute("data-theme", theme);
+      }
+      playPopSound(520);
+    });
+
+    // Sound Toggle
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 Sound On" : "🔇 Muted";
+      if (soundEnabled) playPopSound(600);
+    });
+
+    // Search Listener
+    searchInput.addEventListener("input", filterElements);
+
+    // Initial Execution
+    renderLegend();
+    renderTable();
+  </script>
+</body>
+</html>
