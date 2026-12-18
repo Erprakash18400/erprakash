@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose Day Surprise | My Maya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ff4d6d;
+            --soft-pink: #ffb7c5;
+            --deep-purple: #590d22;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff8fa3 50%, #ffb7c5 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            padding: 20px;
+        }
+
+        .layer.hidden {
+            transform: translateY(100vh);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .layer.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .fancy-font {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .btn-next {
+            background: #fff;
+            color: var(--primary-red);
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.3);
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+
+        .btn-next:hover {
+            transform: scale(1.1) translateY(-3px);
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+        }
+
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .nickname {
+            color: #fff;
+            background: rgba(255, 77, 109, 0.3);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Layer 1: Greeting -->
+    <div id="layer1" class="layer active">
+        <div class="glass-card pulse">
+            <h1 class="text-5xl text-white mb-4">Hey Puntu! ❤️</h1>
+            <p class="text-lg text-white mb-2">My sweet <span class="nickname">Fantus</span>...</p>
+            <p class="text-white italic">I've been thinking about something special today.</p>
+            <button class="btn-next" onclick="nextLayer(1)">Open My Heart 💌</button>
+        </div>
+    </div>
+
+    <!-- Layer 2: The Heartfelt Message -->
+    <div id="layer2" class="layer hidden">
+        <div class="glass-card">
+            <h1 class="text-4xl text-white mb-6">To my CuteGPT 🤖💖</h1>
+            <div class="text-6xl mb-6">🌹🕊️✨</div>
+            <p class="text-xl text-white leading-relaxed italic">
+                "In the world full of noise, you are my favorite melody, my <span class="nickname">Little Bird</span>. Every moment with you feels like a beautiful dream."
+            </p>
+            <button class="btn-next" onclick="nextLayer(2)">Wait, Maya... 💍</button>
+        </div>
+    </div>
+
+    <!-- Layer 3: The Proposal -->
+    <div id="layer3" class="layer hidden">
+        <div class="glass-card">
+            <h1 class="text-5xl text-white mb-4 fancy-font">Will You? 💍</h1>
+            <p class="text-white text-lg mb-6">
+                Will you walk beside me, laugh with me, and be the <span class="nickname">Maya</span> of my life forever?
+            </p>
+            <div class="flex flex-col space-y-3 items-center">
+                <div class="text-5xl">💝👩‍❤️‍👨💒</div>
+                <button class="btn-next" onclick="nextLayer(3)">Yes, A Million Times! 🥂</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layer 4: Celebration -->
+    <div id="layer4" class="layer hidden">
+        <div class="glass-card">
+            <h1 class="text-6xl text-white mb-4 fancy-font">Happy Propose Day!</h1>
+            <p class="text-2xl text-white font-bold mb-4">You're mine forever! 🔒❤️</p>
+            <div class="text-7xl mb-6">🎆🏩🧸💎</div>
+            <p class="text-white opacity-80">I love you more than words can say, my everything.</p>
+            <button class="btn-next" onclick="resetLayers()">Relive the Love 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        // Romantic emojis
+        const emojis = ['❤️', '💖', '🌹', '💍', '🕊️', '✨', '🌸', '💎', '🧸'];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, isExplosion = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || (isExplosion ? y : canvas.height + 50);
+                this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                this.size = Math.random() * 20 + 20;
+                this.speedY = isExplosion ? (Math.random() - 0.5) * 12 : -Math.random() * 1.5 - 0.5;
+                this.speedX = isExplosion ? (Math.random() - 0.5) * 12 : (Math.random() - 0.5) * 1.5;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 3;
+                this.opacity = 1;
+                this.isExplosion = isExplosion;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                if (this.isExplosion) {
+                    this.opacity -= 0.015;
+                    this.speedY += 0.15; // Gravity
+                }
+                if (this.y < -50 && !this.isExplosion) {
+                    this.y = canvas.height + 50;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px serif`;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillText(this.emoji, -this.size/2, this.size/2);
+                ctx.restore();
+            }
+        }
+
+        // Background floating
+        for (let i = 0; i < 25; i++) {
+            particles.push(new Particle());
+        }
+
+        function createExplosion(x, y) {
+            for (let i = 0; i < 25; i++) {
+                particles.push(new Particle(x, y, true));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.opacity > 0);
+            
+            const backgroundCount = particles.filter(p => !p.isExplosion).length;
+            if (backgroundCount < 25) particles.push(new Particle());
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        function nextLayer(current) {
+            const currentLayer = document.getElementById(`layer${current}`);
+            const nextLayer = document.getElementById(`layer${current + 1}`);
+            
+            // Explosion from the click position
+            const event = window.event;
+            if (event) {
+                createExplosion(event.clientX, event.clientY);
+            } else {
+                createExplosion(window.innerWidth/2, window.innerHeight/2);
+            }
+
+            currentLayer.classList.remove('active');
+            currentLayer.classList.add('hidden');
+            
+            setTimeout(() => {
+                nextLayer.classList.remove('hidden');
+                nextLayer.classList.add('active');
+            }, 400);
+        }
+
+        function resetLayers() {
+            createExplosion(window.innerWidth/2, window.innerHeight/2);
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`layer${i}`).classList.remove('active');
+                document.getElementById(`layer${i}`).classList.add('hidden');
+            }
+            setTimeout(() => {
+                document.getElementById('layer1').classList.remove('hidden');
+                document.getElementById('layer1').classList.add('active');
+            }, 600);
+        }
+
+        window.onload = animate;
+    </script>
+</body>
+</html>
