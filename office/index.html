@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha | Government of Nepal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp English/Nepali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        npBlue: '#003893',
+                        npBlueDark: '#002664',
+                        npRed: '#DC143C',
+                        npRedDark: '#b01030',
+                        npBg: '#f4f6f9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        nepali: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dynamic font priority when Nepali is active */
+        html[lang="ne"] body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+        }
+        html[lang="en"] body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        /* Accessibility font scaling & high contrast modes */
+        html.font-sm { font-size: 14px; }
+        html.font-md { font-size: 16px; }
+        html.font-lg { font-size: 18px; }
+
+        html.high-contrast {
+            filter: contrast(135%);
+        }
+        html.high-contrast body {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+        }
+        html.high-contrast .bg-npBlue,
+        html.high-contrast .bg-npBlueDark {
+            background-color: #000000 !important;
+            color: #ffeb3b !important;
+        }
+
+        /* Breaking News Marquee Animation */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 36s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Waving Nepal Flag Animation */
+        @keyframes flagWave {
+            0%, 100% { transform: rotate(0deg) skewY(0deg); }
+            25% { transform: rotate(1.5deg) skewY(-2deg); }
+            75% { transform: rotate(-1.5deg) skewY(2deg); }
+        }
+        .waving-flag {
+            transform-origin: left center;
+            animation: flagWave 2.8s ease-in-out infinite;
+        }
+
+        /* Dropdown Menu Hover & Focus */
+        .nav-item:hover .dropdown-menu,
+        .nav-item:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: all 0.2s ease;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #003893; }
+    </style>
+</head>
+<body class="bg-npBg text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- ==========================================
+         1. TOP UTILITY BAR
+    =========================================== -->
+    <div class="bg-npBlueDark text-white text-xs border-b border-blue-800">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Left: Date & Office Hours -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-regular fa-calendar-days text-amber-300"></i>
+                    <span id="live-date-display" class="font-medium">Poush 3, 2083 BS | Dec 18, 2026</span>
+                    <button id="date-toggle" onclick="toggleDateFormat()" class="ml-1 bg-blue-900 hover:bg-blue-700 px-1.5 py-0.5 rounded text-[10px] border border-blue-600 transition" data-i18n="dateToggle">
+                        BS/AD
+                    </button>
+                </div>
+                <div class="hidden md:flex items-center gap-1.5 text-blue-100">
+                    <i class="fa-regular fa-clock text-amber-300"></i>
+                    <span data-i18n="officeHours">Office Hours: Sun–Thu 10:00 AM–5:00 PM | Fri 10:00 AM–3:00 PM</span>
+                </div>
+            </div>
+
+            <!-- Right: Accessibility & Clearly Visible English | नेपाली Switcher -->
+            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                <!-- Font Size Controls -->
+                <div class="flex items-center bg-blue-950/70 rounded border border-blue-700/60 overflow-hidden" role="group" aria-label="Font size controls">
+                    <button onclick="setFontSize('sm')" class="px-2 py-0.5 hover:bg-npBlue transition font-medium" title="Decrease font size">A-</button>
+                    <button onclick="setFontSize('md')" class="px-2 py-0.5 hover:bg-npBlue transition font-medium border-x border-blue-700/60" title="Default font size">A</button>
+                    <button onclick="setFontSize('lg')" class="px-2 py-0.5 hover:bg-npBlue transition font-medium" title="Increase font size">A+</button>
+                </div>
+                <!-- High Contrast Toggle -->
+                <button onclick="toggleContrast()" class="px-2 py-0.5 rounded bg-blue-950/70 hover:bg-npBlue border border-blue-700/60 transition flex items-center gap-1" title="Toggle High Contrast">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                    <span class="hidden sm:inline" data-i18n="contrast">Contrast</span>
+                </button>
+                <!-- Segmented Language Toggle: English | नेपाली -->
+                <div class="flex items-center bg-blue-950 rounded border border-blue-600 p-0.5 shadow-sm" role="group" aria-label="Language switcher">
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-0.5 rounded text-[11px] font-bold transition bg-npRed text-white shadow">
+                        English
+                    </button>
+                    <button id="btn-lang-ne" onclick="setLanguage('ne')" class="px-2.5 py-0.5 rounded text-[11px] font-bold transition text-blue-200 hover:text-white">
+                        नेपाली
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. OFFICIAL HEADER BANNER
+    =========================================== -->
+    <header class="bg-white border-b-4 border-npRed shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <!-- Left: Emblem + Hierarchy -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <!-- Stylized Nepal Coat of Arms SVG Emblem -->
+                <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 flex items-center justify-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" aria-label="Emblem of Nepal">
+                    </img>
+                </div>
+
+                <!-- Government Office Text Hierarchy -->
+                <div class="leading-tight">
+                    <p class="text-[11px] sm:text-xs font-semibold text-npRed uppercase tracking-wide" data-i18n="govLine1">Government of Nepal</p>
+                    <p class="text-[11px] sm:text-xs md:text-sm font-medium text-npBlue" data-i18n="govLine2">Ministry of Energy, Water Resources and Irrigation</p>
+                    <p class="text-[11px] sm:text-xs font-medium text-slate-600" data-i18n="govLine3">Department of Water Resources and Irrigation</p>
+                    <h1 class="text-base sm:text-xl md:text-2xl font-extrabold text-npBlueDark mt-0.5 leading-snug" data-i18n="officeName">
+                        Irrigation and Water Resources Management Project
+                    </h1>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5 mt-0.5">
+                        <i class="fa-solid fa-location-dot text-npRed text-xs"></i>
+                        <span data-i18n="officeLocation">Chainpur, Sankhuwasabha, Nepal</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Waving Nepal Flag SVG -->
+            <div class="hidden sm:flex flex-col items-center shrink-0">
+                <div class="flex items-start">
+                    <div class="w-1.5 h-20 bg-slate-700 rounded-full"></div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg" class="w-14 h-16 md:w-16 md:h-20 waving-flag -ml-0.5" aria-label="Flag of Nepal">
+                    </img>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         3. STICKY NAVIGATION MENU (with Dropdowns)
+    =========================================== -->
+    <nav class="sticky top-0 z-40 bg-npBlue text-white shadow-md border-b border-blue-900">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between">
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden py-3 px-2 text-white flex items-center gap-2 font-medium text-sm">
+                <i class="fa-solid fa-bars text-lg"></i>
+                <span data-i18n="menuLabel">Menu</span>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="hidden lg:flex items-center text-[13px] font-semibold">
+                <li>
+                    <a href="#home" class="block px-3.5 py-3.5 bg-npRed hover:bg-npRedDark transition border-r border-blue-800/60 flex items-center gap-1.5">
+                        <i class="fa-solid fa-house text-xs"></i>
+                        <span data-i18n="navHome">Home</span>
+                    </a>
+                </li>
+
+                <!-- About Us Dropdown -->
+                <li class="relative nav-item">
+                    <a href="#about" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60 flex items-center gap-1">
+                        <span data-i18n="navAbout">About Us</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </a>
+                    <div class="dropdown-menu absolute left-0 top-full w-56 bg-white text-slate-800 shadow-xl rounded-b-lg border-t-2 border-npRed overflow-hidden z-50">
+                        <a href="#about" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddIntro">Introduction</a>
+                        <a href="#officials" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddOrg">Organization</a>
+                        <a href="#officials" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddStaff">Staff Directory</a>
+                        <a href="#about" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue" data-i18n="ddFormer">Former Project Chiefs</a>
+                    </div>
+                </li>
+
+                <!-- Projects Dropdown -->
+                <li class="relative nav-item">
+                    <a href="#stats" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60 flex items-center gap-1">
+                        <span data-i18n="navProjects">Projects</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </a>
+                    <div class="dropdown-menu absolute left-0 top-full w-56 bg-white text-slate-800 shadow-xl rounded-b-lg border-t-2 border-npRed overflow-hidden z-50">
+                        <a href="#notices" onclick="switchTab('notices')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddOngoing">Ongoing Projects</a>
+                        <a href="#stats" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddCompleted">Completed Projects</a>
+                        <a href="#notices" onclick="switchTab('publications')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddAnnual">Annual Program & Budget</a>
+                        <a href="#notices" onclick="switchTab('notices')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue" data-i18n="ddRiver">River Training Works</a>
+                        <a href="#notices" onclick="switchTab('notices')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue" data-i18n="ddRiver">Irrigation Projects</a>
+                    </div>
+                </li>
+
+                <!-- Notices & Tenders Dropdown -->
+                <li class="relative nav-item">
+                    <a href="#notices" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60 flex items-center gap-1">
+                        <span data-i18n="navNotices">Notices & Tenders</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </a>
+                    <div class="dropdown-menu absolute left-0 top-full w-56 bg-white text-slate-800 shadow-xl rounded-b-lg border-t-2 border-npRed overflow-hidden z-50">
+                        <a href="#notices" onclick="switchTab('notices')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddRecentNotices">Recent Notices</a>
+                        <a href="#notices" onclick="switchTab('tenders')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddBids">Bid Invitations / e-GP</a>
+                        <a href="#notices" onclick="switchTab('results')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue" data-i18n="ddResults">Results & Awards</a>
+                    </div>
+                </li>
+
+                <!-- Downloads Dropdown -->
+                <li class="relative nav-item">
+                    <a href="#notices" onclick="switchTab('publications')" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60 flex items-center gap-1">
+                        <span data-i18n="navDownloads">Downloads</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </a>
+                    <div class="dropdown-menu absolute left-0 top-full w-52 bg-white text-slate-800 shadow-xl rounded-b-lg border-t-2 border-npRed overflow-hidden z-50">
+                        <a href="#notices" onclick="switchTab('publications')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddActs">Acts & Regulations</a>
+                        <a href="#notices" onclick="switchTab('publications')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue border-b border-slate-100" data-i18n="ddForms">Application Forms</a>
+                        <a href="#notices" onclick="switchTab('publications')" class="block px-4 py-2.5 text-xs hover:bg-blue-50 hover:text-npBlue" data-i18n="ddBulletins">Annual Reports</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#home" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60" data-i18n="navGallery">Gallery</a>
+                </li>
+                <li>
+                    <a href="#charter" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60" data-i18n="navCharter">Citizen Charter</a>
+                </li>
+                <li>
+                    <a href="#contact" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition border-r border-blue-800/60" data-i18n="navGrievance">Grievance</a>
+                </li>
+                <li>
+                    <a href="#footer-contact" class="block px-3.5 py-3.5 hover:bg-npBlueDark transition" data-i18n="navContact">Contact</a>
+                </li>
+            </ul>
+
+            <!-- Search Bar -->
+            <form onsubmit="handleSearch(event)" class="flex items-center my-2 lg:my-0">
+                <input id="global-search" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search notices, charter..." class="w-36 sm:w-44 px-2.5 py-1.5 text-xs text-slate-800 bg-white rounded-l focus:outline-none focus:ring-2 focus:ring-amber-300" />
+                <button type="submit" class="bg-npRed hover:bg-npRedDark px-3 py-1.5 rounded-r text-xs transition" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-npBlueDark border-t border-blue-800 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 border-b border-blue-800/60" data-i18n="navHome">Home</a>
+            <a href="#officials" onclick="toggleMobileMenu()" class="block py-1.5 border-b border-blue-800/60" data-i18n="navAbout">About Us</a>
+            <a href="#stats" onclick="toggleMobileMenu()" class="block py-1.5 border-b border-blue-800/60" data-i18n="navProjects">Projects</a>
+            <a href="#notices" onclick="toggleMobileMenu()" class="block py-1.5 border-b border-blue-800/60" data-i18n="navNotices">Notices & Tenders</a>
+            <a href="#charter" onclick="toggleMobileMenu()" class="block py-1.5 border-b border-blue-800/60" data-i18n="navCharter">Citizen Charter</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 border-b border-blue-800/60" data-i18n="navGrievance">Grievance</a>
+            <a href="#footer-contact" onclick="toggleMobileMenu()" class="block py-1.5" data-i18n="navContact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         4. BREAKING NEWS / NOTICE TICKER
+    =========================================== -->
+    <div class="bg-amber-50 border-b border-amber-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-npRed text-white text-xs font-bold px-3 sm:px-4 py-2 shrink-0 flex items-center gap-1.5 z-10 shadow">
+                <i class="fa-solid fa-bullhorn animate-pulse"></i>
+                <span data-i18n="breakingLabel">URGENT NOTICE</span>
+            </div>
+            <div class="overflow-hidden w-full py-2">
+                <div class="marquee-track text-xs sm:text-sm font-medium text-slate-800 gap-10">
+                    <span class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-npRed"></span>
+                        <span data-i18n="ticker1">Invitation for Bids (IFB): Arun River Management Project — Deadline: Poush 15, 2084 BS.</span>
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-npBlue"></span>
+                        <span data-i18n="ticker2">Hydrology Alert: Moderate water flow reported in Piluwa Khola & Arun River basin; riverside residents requested to remain vigilant.</span>
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-npRed"></span>
+                        <span data-i18n="ticker3">Annual Water User Association (WUA) Registration & Renewal notice open until end of Poush 2083 BS.</span>
+                    </span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-npRed"></span>
+                        <span data-i18n="ticker1">Invitation for Bids (IFB): Sabha Khola Irrigation Sub-Project Canal Lining Work (Chainpur-4, Sankhuwasabha) — Deadline: Magh 15, 2083 BS.</span>
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-npBlue"></span>
+                        <span data-i18n="ticker2">Hydrology Alert: Moderate water flow reported in Piluwa Khola & Arun River basin; riverside residents requested to remain vigilant.</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         5. HERO SLIDER & OFFICIALS SIDEBAR
+    =========================================== -->
+    <main id="home" class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Main Carousel (8 cols) -->
+            <div class="lg:col-span-8 relative rounded-xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900 min-h-[340px] sm:min-h-[400px] flex">
+                <!-- Slide 1 -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 flex flex-col justify-end p-6 sm:p-8"
+                     style="background: linear-gradient(180deg, rgba(0,38,100,0.35) 0%, rgba(0,38,100,0.92) 100%), linear-gradient(135deg, #0369a1 0%, #0f766e 55%, #1e3a8a 100%);">
+                    <span class="inline-block w-fit bg-npRed text-white text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wider mb-2" data-i18n="slide1Tag">Featured Project</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-tight mb-2" data-i18n="slide1Title">Sabha Khola Irrigation Sub-Project, Chainpur</h2>
+                    <p class="text-xs sm:text-sm text-blue-100 max-w-2xl mb-4" data-i18n="slide1Desc">Providing year-round sustainable irrigation to over 1,150 hectares of terraced agricultural land across Chainpur Municipality.</p>
+                    <a href="#notices" onclick="switchTab('tenders')" class="inline-flex w-fit items-center gap-2 bg-white text-npBlue hover:bg-amber-300 hover:text-slate-900 font-bold text-xs px-4 py-2 rounded-lg transition shadow" data-i18n="slide1Cta">View Project Details →</a>
+                </div>
+                <!-- Slide 2 -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex flex-col justify-end p-6 sm:p-8"
+                     style="background: linear-gradient(180deg, rgba(0,38,100,0.35) 0%, rgba(0,38,100,0.92) 100%), linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #065f46 100%);">
+                    <span class="inline-block w-fit bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wider mb-2" data-i18n="slide2Tag">River Training</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-tight mb-2" data-i18n="slide2Title">Arun Valley & Piluwa Khola Embankment Protection</h2>
+                    <p class="text-xs sm:text-sm text-blue-100 max-w-2xl mb-4" data-i18n="slide2Desc">Strengthening flood resilience and safeguarding fertile valley settlements and rural road corridors in Sankhuwasabha.</p>
+                    <a href="#stats" class="inline-flex w-fit items-center gap-2 bg-white text-npBlue hover:bg-amber-300 hover:text-slate-900 font-bold text-xs px-4 py-2 rounded-lg transition shadow" data-i18n="slide2Cta">Explore Progress →</a>
+                </div>
+                <!-- Slide 3 -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex flex-col justify-end p-6 sm:p-8"
+                     style="background: linear-gradient(180deg, rgba(0,38,100,0.35) 0%, rgba(0,38,100,0.92) 100%), linear-gradient(135deg, #065f46 0%, #047857 50%, #003893 100%);">
+                    <span class="inline-block w-fit bg-emerald-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wider mb-2" data-i18n="slide3Tag">Community Canals</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-tight mb-2" data-i18n="slide3Title">Chainpur Canal Rehabilitation & WUA Empowerment</h2>
+                    <p class="text-xs sm:text-sm text-blue-100 max-w-2xl mb-4" data-i18n="slide3Desc">Strengthening 62 registered local farmer committees for participatory canal management and equitable water distribution.</p>
+                    <a href="#charter" class="inline-flex w-fit items-center gap-2 bg-white text-npBlue hover:bg-amber-300 hover:text-slate-900 font-bold text-xs px-4 py-2 rounded-lg transition shadow" data-i18n="slide3Cta">Citizen Charter →</a>
+                </div>
+
+                <!-- Decorative Mountain/Canal SVG Watermark inside Slider -->
+                <svg class="absolute top-6 right-6 w-36 h-36 sm:w-48 sm:h-48 opacity-15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                    <path d="M10 150 L60 60 L100 120 L145 45 L190 150 Z" fill="white"/>
+                    <path d="M15 170 Q60 155, 100 170 T185 170" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Slider Controls -->
+                <button onclick="moveSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-npRed text-white w-9 h-9 rounded-full flex items-center justify-center transition" aria-label="Previous slide">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="moveSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-npRed text-white w-9 h-9 rounded-full flex items-center justify-center transition" aria-label="Next slide">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="absolute bottom-3 right-5 flex gap-2">
+                    <button onclick="goToSlide(0)" class="slide-dot w-6 h-2 rounded-full bg-white transition-all"></button>
+                    <button onclick="goToSlide(1)" class="slide-dot w-2 h-2 rounded-full bg-white/50 transition-all"></button>
+                    <button onclick="goToSlide(2)" class="slide-dot w-2 h-2 rounded-full bg-white/50 transition-all"></button>
+                </div>
+            </div>
+
+            <!-- Right Sidebar: Official Cards (4 cols) -->
+            <aside id="officials" class="lg:col-span-4 flex flex-col gap-3">
+                <!-- Project Chief -->
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-npBlue shadow-sm p-3.5 flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 border-2 border-npBlue flex items-center justify-center shrink-0 text-npBlue text-2xl">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-npRed bg-red-50 px-2 py-0.5 rounded" data-i18n="chiefTitle">Project Chief</span>
+                        <h3 class="text-sm font-bold text-npBlueDark truncate mt-0.5" data-i18n="chiefName">Er. Rajesh Kumar Shrestha</h3>
+                        <p class="text-[11px] text-slate-600"><i class="fa-solid fa-phone mr-1 text-npBlue"></i><span data-i18n="chiefPhone">029-570121</span></p>
+                        <p class="text-[11px] text-slate-600 truncate"><i class="fa-solid fa-envelope mr-1 text-npBlue"></i>chief.iwrmp@dwri.gov.np</p>
+                    </div>
+                </div>
+
+                <!-- Information Officer -->
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-npRed shadow-sm p-3.5 flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-full bg-red-50 border-2 border-npRed flex items-center justify-center shrink-0 text-npRed text-2xl">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-npBlue bg-blue-50 px-2 py-0.5 rounded" data-i18n="infoOfficerTitle">Information Officer</span>
+                        <h3 class="text-sm font-bold text-npBlueDark truncate mt-0.5" data-i18n="infoOfficerName">Er. Sita Rai</h3>
+                        <p class="text-[11px] text-slate-600"><i class="fa-solid fa-phone mr-1 text-npRed"></i>98520-XXXXX</p>
+                        <p class="text-[11px] text-slate-600 truncate"><i class="fa-solid fa-envelope mr-1 text-npRed"></i>info.chainpur@dwri.gov.np</p>
+                    </div>
+                </div>
+
+                <!-- Grievance Hearing Officer -->
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 shadow-sm p-3.5 flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-600 flex items-center justify-center shrink-0 text-emerald-700 text-2xl">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded" data-i18n="grievanceOfficerTitle">Grievance Hearing Officer</span>
+                        <h3 class="text-sm font-bold text-npBlueDark truncate mt-0.5" data-i18n="grievanceOfficerName">Mr. Hari Prasad Gurung</h3>
+                        <p class="text-[11px] text-slate-600"><i class="fa-solid fa-phone mr-1 text-emerald-600"></i>029-570122 / 98420-XXXXX</p>
+                        <p class="text-[11px] text-slate-600 truncate"><i class="fa-solid fa-envelope mr-1 text-emerald-600"></i>gunaso.chainpur@dwri.gov.np</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ==========================================
+             6. QUICK ACCESS ACTION CARDS
+        =========================================== -->
+        <section class="mt-7">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <a href="#charter" class="bg-white hover:bg-npBlue group rounded-xl p-4 text-center border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5">
+                    <div class="w-11 h-11 mx-auto rounded-lg bg-blue-50 group-hover:bg-white/15 text-npBlue group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+                        <i class="fa-solid fa-file-shield"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-800 group-hover:text-white" data-i18n="qaCharter">Citizen Charter</h4>
+                    <p class="text-[10px] text-slate-500 group-hover:text-blue-100 mt-0.5" data-i18n="qaCharterSub">Service Standards</p>
+                </a>
+
+                <a href="#notices" onclick="switchTab('results')" class="bg-white hover:bg-npBlue group rounded-xl p-4 text-center border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5">
+                    <div class="w-11 h-11 mx-auto rounded-lg bg-red-50 group-hover:bg-white/15 text-npRed group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-800 group-hover:text-white" data-i18n="qaRTI">Right to Information</h4>
+                    <p class="text-[10px] text-slate-500 group-hover:text-blue-100 mt-0.5" data-i18n="qaRTISub">Public Disclosures</p>
+                </a>
+
+                <a href="#notices" onclick="switchTab('tenders')" class="bg-white hover:bg-npBlue group rounded-xl p-4 text-center border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5">
+                    <div class="w-11 h-11 mx-auto rounded-lg bg-amber-50 group-hover:bg-white/15 text-amber-600 group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-800 group-hover:text-white" data-i18n="qaEGP">e-GP Procurement</h4>
+                    <p class="text-[10px] text-slate-500 group-hover:text-blue-100 mt-0.5" data-i18n="qaEGPSub">Tenders & Bids</p>
+                </a>
+
+                <a href="#contact" class="bg-white hover:bg-npBlue group rounded-xl p-4 text-center border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5">
+                    <div class="w-11 h-11 mx-auto rounded-lg bg-emerald-50 group-hover:bg-white/15 text-emerald-600 group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-800 group-hover:text-white" data-i18n="qaGrievance">Hello Sarkar / Gunaso</h4>
+                    <p class="text-[10px] text-slate-500 group-hover:text-blue-100 mt-0.5" data-i18n="qaGrievanceSub">Submit Feedback</p>
+                </a>
+
+                <a href="#charter" class="bg-white hover:bg-npBlue group rounded-xl p-4 text-center border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5">
+                    <div class="w-11 h-11 mx-auto rounded-lg bg-cyan-50 group-hover:bg-white/15 text-cyan-700 group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+                        <i class="fa-solid fa-users-line"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-800 group-hover:text-white" data-i18n="qaWUA">WUA Portal</h4>
+                    <p class="text-[10px] text-slate-500 group-hover:text-blue-100 mt-0.5" data-i18n="qaWUASub">Water User Groups</p>
+                </a>
+
+                <a href="#home" class="bg-white hover:bg-npBlue group rounded-xl p-4 text-center border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5">
+                    <div class="w-11 h-11 mx-auto rounded-lg bg-indigo-50 group-hover:bg-white/15 text-indigo-600 group-hover:text-white flex items-center justify-center text-xl mb-2 transition">
+                        <i class="fa-solid fa-cloud-showers-water"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-800 group-hover:text-white" data-i18n="qaHydrology">Hydrology Alert</h4>
+                    <p class="text-[10px] text-slate-500 group-hover:text-blue-100 mt-0.5" data-i18n="qaHydrologySub">River Water Levels</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. TABBED INFORMATION & NOTICE BOARD
+        =========================================== -->
+        <section id="notices" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Tab Headers -->
+                <div class="flex overflow-x-auto bg-slate-100 border-b border-slate-200">
+                    <button onclick="switchTab('all')" data-tab="all" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 border-npRed bg-white text-npBlue" data-i18n="tabAll">All</button>
+                    <button onclick="switchTab('tenders')" data-tab="tenders" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-npBlue" data-i18n="tabTenders">Tenders</button>
+                    <button onclick="switchTab('notices')" data-tab="notices" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-npBlue" data-i18n="tabNotices">Notices</button>
+                    <button onclick="switchTab('results')" data-tab="results" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-npBlue" data-i18n="tabResults">Results</button>
+                    <button onclick="switchTab('publications')" data-tab="publications" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-npBlue" data-i18n="tabPublications">Publications</button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div id="tab-content-list" class="divide-y divide-slate-100 p-2 sm:p-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- About Project Box (4 cols) -->
+            <div id="about" class="lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 border-b-2 border-npRed pb-2 mb-3">
+                        <i class="fa-solid fa-landmark text-npBlue"></i>
+                        <h3 class="text-base font-bold text-npBlueDark" data-i18n="aboutHeading">About the Project</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3" data-i18n="aboutDesc">
+                        The Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha operates under the Department of Water Resources and Irrigation (DWRI), Ministry of Energy, Water Resources and Irrigation. Our mandate is to develop sustainable surface irrigation systems, execute river training and flood mitigation works, and strengthen Water User Associations (WUAs) across Sankhuwasabha district.
+                    </p>
+                    <div class="bg-blue-50 rounded-lg p-3 border border-blue-100 text-xs space-y-1.5">
+                        <p class="font-semibold text-npBlueDark"><i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i><span data-i18n="aboutPoint1">Sustainable hill & valley irrigation</span></p>
+                        <p class="font-semibold text-npBlueDark"><i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i><span data-i18n="aboutPoint2">Arun, Sabha & Piluwa Khola river training</span></p>
+                        <p class="font-semibold text-npBlueDark"><i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i><span data-i18n="aboutPoint3">Community-led water governance</span></p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-slate-500" data-i18n="established">Established: 2075 BS</span>
+                    <a href="#charter" class="font-semibold text-npRed hover:underline" data-i18n="viewCharterLink">View Citizen Charter →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             8. PROJECT STATISTICS & COUNTERS
+        =========================================== -->
+        <section id="stats" class="mt-8 bg-npBlue rounded-xl p-6 sm:p-8 text-white shadow-lg">
+            <div class="text-center mb-6">
+                <h2 class="text-lg sm:text-2xl font-extrabold" data-i18n="statsHeading">Project Progress & Key Metrics</h2>
+                <p class="text-xs sm:text-sm text-blue-200 mt-1" data-i18n="statsSub">Fiscal Year 2083/84 Summary — Chainpur, Sankhuwasabha</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center border border-white/15">
+                    <i class="fa-solid fa-water text-amber-300 text-2xl mb-2"></i>
+                    <div class="text-2xl sm:text-3xl font-extrabold counter" data-target="4250" data-suffix="+">0</div>
+                    <p class="text-xs text-blue-100 mt-1" data-i18n="statArea">Total Irrigated Area (Hectares)</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center border border-white/15">
+                    <i class="fa-solid fa-diagram-project text-emerald-300 text-2xl mb-2"></i>
+                    <div class="text-2xl sm:text-3xl font-extrabold counter" data-target="14">0</div>
+                    <p class="text-xs text-blue-100 mt-1" data-i18n="statActive">Active Projects</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center border border-white/15">
+                    <i class="fa-solid fa-house-user text-cyan-300 text-2xl mb-2"></i>
+                    <div class="text-2xl sm:text-3xl font-extrabold counter" data-target="8640" data-suffix="+">0</div>
+                    <p class="text-xs text-blue-100 mt-1" data-i18n="statHouseholds">Benefitted Households</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center border border-white/15">
+                    <i class="fa-solid fa-circle-check text-rose-300 text-2xl mb-2"></i>
+                    <div class="text-2xl sm:text-3xl font-extrabold counter" data-target="38">0</div>
+                    <p class="text-xs text-blue-100 mt-1" data-i18n="statCanals">Completed Canals</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             9. CITIZEN CHARTER (नागरिक बडापत्र)
+        =========================================== -->
+        <section id="charter" class="mt-8 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-npBlueDark flex items-center gap-2">
+                        <i class="fa-solid fa-file-contract text-npRed"></i>
+                        <span data-i18n="charterHeading">Citizen Charter (नागरिक बडापत्र)</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5" data-i18n="charterSub">Standard service delivery timeframes, required documents, and responsible branches.</p>
+                </div>
+                <input id="charter-search" oninput="filterCharter()" type="text" data-i18n-placeholder="charterSearchPlaceholder" placeholder="Filter services..." class="w-full sm:w-64 px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-npBlue"/>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-npBlue text-white text-xs">
+                            <th class="p-3 font-semibold" data-i18n="thSN">S.N.</th>
+                            <th class="p-3 font-semibold" data-i18n="thService">Service Type</th>
+                            <th class="p-3 font-semibold" data-i18n="thDocs">Required Documents</th>
+                            <th class="p-3 font-semibold" data-i18n="thFee">Fee / Charge</th>
+                            <th class="p-3 font-semibold" data-i18n="thTime">Timeline</th>
+                            <th class="p-3 font-semibold" data-i18n="thOfficer">Responsible Officer</th>
+                        </tr>
+                    </thead>
+                    <tbody id="charter-tbody" class="divide-y divide-slate-200">
+                        <!-- Dynamically rendered for instant language switching -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             10. GRIEVANCE FORM & OFFICE LOCATION
+        =========================================== -->
+        <section id="contact" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Grievance Form -->
+            <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <h2 class="text-base sm:text-lg font-extrabold text-npBlueDark flex items-center gap-2 border-b border-slate-200 pb-3 mb-4">
+                    <i class="fa-solid fa-envelope-open-text text-npRed"></i>
+                    <span data-i18n="formHeading">Grievance / Feedback & Information Request</span>
+                </h2>
+                <form onsubmit="submitGrievance(event)" class="space-y-3.5 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblName">Full Name *</label>
+                            <input type="text" required data-i18n-placeholder="phName" placeholder="Enter your full name" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-npBlue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblWard">Ward / Municipality *</label>
+                            <input type="text" required data-i18n-placeholder="phWard" placeholder="e.g., Chainpur-4, Sankhuwasabha" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-npBlue">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblPhone">Phone Number *</label>
+                            <input type="tel" required data-i18n-placeholder="phPhone" placeholder="98XXXXXXXX" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-npBlue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblCategory">Category *</label>
+                            <select class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-npBlue bg-white">
+                                <option data-i18n="opt1">Complaint / Grievance</option>
+                                <option data-i18n="opt2">Irrigation Maintenance Request</option>
+                                <option data-i18n="opt3">River Erosion Emergency</option>
+                                <option data-i18n="opt4">Right to Information Request</option>
+                                <option data-i18n="opt5">General Suggestion</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="lblMessage">Message / Details *</label>
+                        <textarea rows="3" required data-i18n-placeholder="phMessage" placeholder="Write your message clearly..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-npBlue"></textarea>
+                    </div>
+                    <button type="submit" class="bg-npBlue hover:bg-npBlueDark text-white font-semibold px-5 py-2.5 rounded-lg text-xs transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btnSubmit">Submit Request</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Styled Map Placeholder -->
+            <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col">
+                <h2 class="text-base sm:text-lg font-extrabold text-npBlueDark flex items-center gap-2 border-b border-slate-200 pb-3 mb-4">
+                    <i class="fa-solid fa-map-location-dot text-npRed"></i>
+                    <span data-i18n="mapHeading">Office Location Map</span>
+                </h2>
+                <div class="relative flex-1 min-h-[220px] rounded-lg overflow-hidden border border-slate-200 bg-gradient-to-br from-blue-50 via-emerald-50 to-slate-100 flex flex-col items-center justify-center p-4 text-center">
+                    <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 240">
+                        <path d="M0 180 Q100 120 200 160 T400 110" fill="none" stroke="#0284c7" stroke-width="6"/>
+                        <path d="M0 60 Q140 90 250 40 T400 80" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+                        <path d="M80 0 L120 240 M260 0 L220 240" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                    </svg>
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-npRed text-white flex items-center justify-center text-xl shadow-lg mb-2 animate-bounce">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <p class="text-sm font-bold text-npBlueDark" data-i18n="mapPlace">Chainpur, Sankhuwasabha</p>
+                        <p class="text-xs text-slate-600" data-i18n="mapProvince">Koshi Province, Nepal</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Lat: 27.2856° N | Long: 87.3214° E</p>
+                        <a href="https://maps.google.com/?q=Chainpur,Sankhuwasabha,Nepal" target="_blank" rel="noopener" class="mt-3 bg-white hover:bg-npBlue hover:text-white text-npBlue border border-npBlue px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-sm">
+                            <span data-i18n="mapBtn">Open in Google Maps</span> <i class="fa-solid fa-up-right-from-square ml-1 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         11. OFFICIAL FOOTER
+    =========================================== -->
+    <footer id="footer-contact" class="mt-12 bg-npBlueDark text-blue-100 border-t-4 border-npRed">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
+            <!-- Contact -->
+            <div>
+                <h3 class="text-sm font-bold text-white uppercase tracking-wide border-b border-blue-800 pb-2 mb-3" data-i18n="ftContactTitle">Contact Information</h3>
+                <p class="font-semibold text-white" data-i18n="officeName">Irrigation and Water Resources Management Project</p>
+                <p class="mt-1" data-i18n="officeLocation">Chainpur, Sankhuwasabha, Koshi Province</p>
+                <p class="mt-2"><i class="fa-solid fa-phone text-amber-300 mr-2"></i>029-570121, 029-570122</p>
+                <p class="mt-1"><i class="fa-solid fa-envelope text-amber-300 mr-2"></i>info.chainpur@dwri.gov.np</p>
+                <p class="mt-1"><i class="fa-regular fa-clock text-amber-300 mr-2"></i><span data-i18n="ftHours">Sun–Thu: 10:00 AM – 5:00 PM | Fri: 10:00 AM – 3:00 PM</span></p>
+            </div>
+
+            <!-- Important Links -->
+            <div>
+                <h3 class="text-sm font-bold text-white uppercase tracking-wide border-b border-blue-800 pb-2 mb-3" data-i18n="ftLinksTitle">Important Government Links</h3>
+                <ul class="space-y-1.5">
+                    <li><a href="https://opmcm.gov.np" target="_blank" rel="noopener" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-1.5 text-npRed"></i><span data-i18n="linkOPMCM">OPMCM (Office of the PM)</span></a></li>
+                    <li><a href="https://moewri.gov.np" target="_blank" rel="noopener" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-1.5 text-npRed"></i><span data-i18n="linkMoEWRI">MoEWRI Nepal</span></a></li>
+                    <li><a href="https://dwri.gov.np" target="_blank" rel="noopener" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-1.5 text-npRed"></i><span data-i18n="linkDWRI">Department of Water Resources & Irrigation</span></a></li>
+                    <li><a href="https://bolpatra.gov.np" target="_blank" rel="noopener" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-1.5 text-npRed"></i><span data-i18n="linkPPMO">PPMO / e-GP Portal (Bolpatra)</span></a></li>
+                    <li><a href="https://lawcommission.gov.np" target="_blank" rel="noopener" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-1.5 text-npRed"></i><span data-i18n="linkLaw">Nepal Law Commission</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Social & Stats -->
+            <div>
+                <h3 class="text-sm font-bold text-white uppercase tracking-wide border-b border-blue-800 pb-2 mb-3" data-i18n="ftPortalTitle">Portal Information</h3>
+                <div class="flex gap-2 mb-4">
+                    <a href="#home" class="w-8 h-8 rounded bg-blue-900 hover:bg-npRed flex items-center justify-center text-white transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#home" class="w-8 h-8 rounded bg-blue-900 hover:bg-npRed flex items-center justify-center text-white transition" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#home" class="w-8 h-8 rounded bg-blue-900 hover:bg-npRed flex items-center justify-center text-white transition" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <div class="bg-blue-950/60 border border-blue-800 rounded-lg p-3 space-y-1">
+                    <p><span data-i18n="ftVisitors">Total Visitors</span>: <span class="font-bold text-amber-300">148,924</span></p>
+                    <p><span data-i18n="ftUpdated">Last Updated</span>: <span class="font-semibold text-white" data-i18n="ftUpdatedDate">Poush 3, 2083 BS</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-slate-950/50 py-3 px-4 text-center text-[11px] text-blue-200 border-t border-blue-900" data-i18n="ftCopyright">
+            © 2026 Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         NOTICE PREVIEW MODAL
+    =========================================== -->
+    <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+            <div class="bg-npBlue text-white px-5 py-3 flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-file-lines"></i> <span data-i18n="modalHeading">Document Preview</span></h3>
+                <button onclick="closeModal()" class="text-white/80 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5">
+                <span id="modal-tag" class="inline-block text-[10px] font-bold uppercase bg-red-50 text-npRed px-2 py-0.5 rounded mb-2">Notice</span>
+                <h4 id="modal-title" class="text-base font-bold text-npBlueDark mb-2">Notice Title</h4>
+                <p id="modal-date" class="text-xs text-slate-500 mb-3">Published: 2083-09-03 BS</p>
+                <p id="modal-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-3 rounded border border-slate-200"></p>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                <button onclick="closeModal()" class="px-4 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100" data-i18n="modalClose">Close</button>
+                <button onclick="showToast(translations[currentLang].toastDownload)" class="px-4 py-1.5 text-xs font-semibold text-white bg-npRed hover:bg-npRedDark rounded-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> <span data-i18n="modalDownload">Download PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION
+    =========================================== -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-npBlueDark text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-amber-400 text-xs sm:text-sm font-medium flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- ==========================================
+         COMPREHENSIVE BILINGUAL JAVASCRIPT
+    =========================================== -->
+    <script>
+        // Complete Bilingual Dictionary (EN & NE)
+        const translations = {
+            en: {
+                pageTitle: 'Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha | Government of Nepal',
+                dateFull: 'Poush 3, 2083 BS | Dec 18, 2026',
+                dateBS: 'Poush 3, 2083 BS (Friday)',
+                dateToggle: 'BS/AD',
+                officeHours: 'Office Hours: Sun–Thu 10:00 AM–5:00 PM | Fri 10:00 AM–3:00 PM',
+                contrast: 'Contrast',
+                emblemText: 'NEPAL GOV',
+                govLine1: 'Government of Nepal',
+                govLine2: 'Ministry of Energy, Water Resources and Irrigation',
+                govLine3: 'Department of Water Resources and Irrigation',
+                officeName: 'Irrigation and Water Resources Management Project',
+                officeLocation: 'Chainpur, Sankhuwasabha, Koshi Province',
+                menuLabel: 'Menu',
+                navHome: 'Home',
+                navAbout: 'About Us',
+                navProjects: 'Projects',
+                navNotices: 'Notices & Tenders',
+                navDownloads: 'Downloads',
+                navGallery: 'Gallery',
+                navCharter: 'Citizen Charter',
+                navGrievance: 'Grievance',
+                navContact: 'Contact',
+                ddIntro: 'Introduction',
+                ddOrg: 'Organization',
+                ddStaff: 'Staff Directory',
+                ddFormer: 'Former Project Chiefs',
+                ddOngoing: 'Ongoing Projects',
+                ddCompleted: 'Completed Projects',
+                ddAnnual: 'Annual Program & Budget',
+                ddRiver: 'River Training Works',
+                ddRecentNotices: 'Recent Notices',
+                ddBids: 'Bid Invitations / e-GP',
+                ddResults: 'Results & Awards',
+                ddActs: 'Acts & Regulations',
+                ddForms: 'Application Forms',
+                ddBulletins: 'Annual Reports',
+                searchPlaceholder: 'Search notices, charter...',
+                breakingLabel: 'URGENT NOTICE',
+                ticker1: 'Invitation for Bids (IFB): Sabha Khola Irrigation Sub-Project Canal Lining Work (Chainpur-4, Sankhuwasabha) — Deadline: Magh 15, 2083 BS.',
+                ticker2: 'Hydrology Alert: Moderate water flow reported in Piluwa Khola & Arun River basin; riverside residents requested to remain vigilant.',
+                ticker3: 'Annual Water User Association (WUA) Registration & Renewal notice open until end of Poush 2083 BS.',
+                slide1Tag: 'Featured Project',
+                slide1Title: 'Sabha Khola Irrigation Sub-Project, Chainpur',
+                slide1Desc: 'Providing year-round sustainable irrigation to over 1,150 hectares of terraced agricultural land across Chainpur Municipality.',
+                slide1Cta: 'View Project Details →',
+                slide2Tag: 'River Training',
+                slide2Title: 'Arun Valley & Piluwa Khola Embankment Protection',
+                slide2Desc: 'Strengthening flood resilience and safeguarding fertile valley settlements and rural road corridors in Sankhuwasabha.',
+                slide2Cta: 'Explore Progress →',
+                slide3Tag: 'Community Canals',
+                slide3Title: 'Chainpur Canal Rehabilitation & WUA Empowerment',
+                slide3Desc: 'Strengthening 62 registered local farmer committees for participatory canal management and equitable water distribution.',
+                slide3Cta: 'Citizen Charter →',
+                chiefTitle: 'Project Chief',
+                chiefName: 'Er. Rajesh Kumar Shrestha',
+                chiefPhone: '029-570121',
+                infoOfficerTitle: 'Information Officer',
+                infoOfficerName: 'Er. Sita Rai',
+                grievanceOfficerTitle: 'Grievance Hearing Officer',
+                grievanceOfficerName: 'Mr. Hari Prasad Gurung',
+                qaCharter: 'Citizen Charter',
+                qaCharterSub: 'Service Standards',
+                qaRTI: 'Right to Information',
+                qaRTISub: 'Public Disclosures',
+                qaEGP: 'e-GP Procurement',
+                qaEGPSub: 'Tenders & Bids',
+                qaGrievance: 'Hello Sarkar / Gunaso',
+                qaGrievanceSub: 'Submit Feedback',
+                qaWUA: 'WUA Portal',
+                qaWUASub: 'Water User Groups',
+                qaHydrology: 'Hydrology Alert',
+                qaHydrologySub: 'River Water Levels',
+                tabAll: 'All',
+                tabTenders: 'Tenders',
+                tabNotices: 'Notices',
+                tabResults: 'Results',
+                tabPublications: 'Publications',
+                btnView: 'View',
+                aboutHeading: 'About the Project',
+                aboutDesc: 'The Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha operates under the Department of Water Resources and Irrigation (DWRI), Ministry of Energy, Water Resources and Irrigation. Our mandate is to develop sustainable surface irrigation systems, execute river training and flood mitigation works, and strengthen Water User Associations (WUAs) across Sankhuwasabha district.',
+                aboutPoint1: 'Sustainable hill & valley irrigation',
+                aboutPoint2: 'Arun, Sabha & Piluwa Khola river training',
+                aboutPoint3: 'Community-led water governance',
+                established: 'Established: 2075 BS',
+                viewCharterLink: 'View Citizen Charter →',
+                statsHeading: 'Project Progress & Key Metrics',
+                statsSub: 'Fiscal Year 2083/84 Summary — Chainpur, Sankhuwasabha',
+                statArea: 'Total Irrigated Area (Hectares)',
+                statActive: 'Active Projects',
+                statHouseholds: 'Benefitted Households',
+                statCanals: 'Completed Canals',
+                charterHeading: 'Citizen Charter (नागरिक बडापत्र)',
+                charterSub: 'Standard service delivery timeframes, required documents, and responsible branches.',
+                charterSearchPlaceholder: 'Filter services...',
+                thSN: 'S.N.',
+                thService: 'Service Type',
+                thDocs: 'Required Documents',
+                thFee: 'Fee / Charge',
+                thTime: 'Timeline',
+                thOfficer: 'Responsible Officer',
+                formHeading: 'Grievance / Feedback & Information Request',
+                lblName: 'Full Name *',
+                phName: 'Enter your full name',
+                lblWard: 'Ward / Municipality *',
+                phWard: 'e.g., Chainpur-4, Sankhuwasabha',
+                lblPhone: 'Phone Number *',
+                phPhone: '98XXXXXXXX',
+                lblCategory: 'Category *',
+                opt1: 'Complaint / Grievance',
+                opt2: 'Irrigation Maintenance Request',
+                opt3: 'River Erosion Emergency',
+                opt4: 'Right to Information Request',
+                opt5: 'General Suggestion',
+                lblMessage: 'Message / Details *',
+                phMessage: 'Write your message clearly...',
+                btnSubmit: 'Submit Request',
+                mapHeading: 'Office Location Map',
+                mapPlace: 'Chainpur, Sankhuwasabha',
+                mapProvince: 'Koshi Province, Nepal',
+                mapBtn: 'Open in Google Maps',
+                ftContactTitle: 'Contact Information',
+                ftHours: 'Sun–Thu: 10:00 AM – 5:00 PM | Fri: 10:00 AM – 3:00 PM',
+                ftLinksTitle: 'Important Government Links',
+                linkOPMCM: 'OPMCM (Office of the PM)',
+                linkMoEWRI: 'MoEWRI Nepal',
+                linkDWRI: 'Department of Water Resources & Irrigation',
+                linkPPMO: 'PPMO / e-GP Portal (Bolpatra)',
+                linkLaw: 'Nepal Law Commission',
+                ftPortalTitle: 'Portal Information',
+                ftVisitors: 'Total Visitors',
+                ftUpdated: 'Last Updated',
+                ftUpdatedDate: 'Poush 3, 2083 BS',
+                ftCopyright: '© 2026 Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha. All Rights Reserved.',
+                modalHeading: 'Document Preview',
+                modalPublished: 'Published:',
+                modalClose: 'Close',
+                modalDownload: 'Download PDF',
+                toastSwitched: 'Language switched to English',
+                toastDownload: 'Simulated PDF download started!',
+                toastGrievance: 'Your grievance/request has been submitted successfully! Ref ID: #CH-83-214',
+                toastSearch: 'Showing results matching: '
+            },
+            ne: {
+                pageTitle: 'सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना, चैनपुर, संखुवासभा | नेपाल सरकार',
+                dateFull: 'पौष ३, २०८३ | डिसेम्बर १८, २०२६',
+                dateBS: 'पौष ३, २०८३ (शुक्रबार)',
+                dateToggle: 'वि.सं./ई.सं.',
+                officeHours: 'कार्यालय समय: आइत–बिहि १०:००–५:०० | शुक्र १०:००–३:००',
+                contrast: 'कन्ट्रास्ट',
+                emblemText: 'नेपाल सरकार',
+                govLine1: 'नेपाल सरकार',
+                govLine2: 'ऊर्जा, जलस्रोत तथा सिँचाइ मन्त्रालय',
+                govLine3: 'जलस्रोत तथा सिँचाइ विभाग',
+                officeName: 'सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना',
+                officeLocation: 'चैनपुर, संखुवासभा, कोशी प्रदेश',
+                menuLabel: 'मेनु',
+                navHome: 'गृहपृष्ठ',
+                navAbout: 'हाम्रो बारेमा',
+                navProjects: 'आयोजनाहरू',
+                navNotices: 'सूचना तथा बोलपत्र',
+                navDownloads: 'डाउनलोड्स',
+                navGallery: 'ग्यालरी',
+                navCharter: 'नागरिक बडापत्र',
+                navGrievance: 'गुनासो',
+                navContact: 'सम्पर्क',
+                ddIntro: 'परिचय',
+                ddOrg: 'संगठन संरचना',
+                ddStaff: 'कर्मचारी विवरण',
+                ddFormer: 'पूर्व आयोजना प्रमुखहरू',
+                ddOngoing: 'चालु आयोजनाहरू',
+                ddCompleted: 'सम्पन्न आयोजनाहरू',
+                ddAnnual: 'वार्षिक कार्यक्रम तथा बजेट',
+                ddRiver: 'नदी नियन्त्रण कार्य',
+                ddRecentNotices: 'ताजा सूचनाहरू',
+                ddBids: 'बोलपत्र आह्वान / e-GP',
+                ddResults: 'नतिजा तथा ठेक्का स्वीकृति',
+                ddActs: 'ऐन तथा नियमावली',
+                ddForms: 'निवेदन फारमहरू',
+                ddBulletins: 'वार्षिक प्रतिवेदनहरू',
+                searchPlaceholder: 'सूचना, बडापत्र खोज्नुहोस्...',
+                breakingLabel: 'अत्यन्त जरुरी सूचना',
+                ticker1: 'बोलपत्र आह्वान सूचना: सभा खोला सिँचाइ उप-आयोजना नहर लाइनिङ कार्य (चैनपुर–४, संखुवासभा) — अन्तिम मिति: माघ १५, २०८३ ।',
+                ticker2: 'जलसतह सतर्कता: पिलुवा खोला तथा अरुण नदी तटीय क्षेत्रमा पानीको बहाव मध्यम रहेकाले नदी किनारका बासिन्दाहरूलाई सतर्क रहन अनुरोध गरिन्छ ।',
+                ticker3: 'जल उपभोक्ता संस्था (WUA) दर्ता तथा वार्षिक नवीकरण सम्बन्धी सूचना पौष मसान्त २०८३ सम्म खुला रहेको छ ।',
+                slide1Tag: 'प्रमुख आयोजना',
+                slide1Title: 'सभा खोला सिँचाइ उप-आयोजना, चैनपुर',
+                slide1Desc: 'चैनपुर नगरपालिका क्षेत्रका १,१५० हेक्टरभन्दा बढी कृषि योग्य जमिनमा वर्षभरि भरपर्दो सिँचाइ सुविधा उपलब्ध गराउने लक्ष्य ।',
+                slide1Cta: 'आयोजना विवरण हेर्नुहोस् →',
+                slide2Tag: 'नदी नियन्त्रण',
+                slide2Title: 'अरुण उपत्यका तथा पिलुवा खोला तटबन्ध संरक्षण',
+                slide2Desc: 'संखुवासभाको उर्वर बस्ती र ग्रामीण सडक करिडोर जोगाउन बाढी उत्थानशीलता र तटबन्ध सुदृढीकरण कार्य ।',
+                slide2Cta: 'प्रगति विवरण हेर्नुहोस् →',
+                slide3Tag: 'सामुदायिक नहर',
+                slide3Title: 'चैनपुर नहर मर्मत तथा जल उपभोक्ता संस्था सुदृढीकरण',
+                slide3Desc: 'समानुपातिक पानी वितरण र सहभागितामूलक नहर व्यवस्थापनका लागि ६२ दर्ता भएका स्थानीय किसान समितिहरूको क्षमता अभिवृद्धि ।',
+                slide3Cta: 'नागरिक बडापत्र →',
+                chiefTitle: 'आयोजना प्रमुख',
+                chiefName: 'ई. राजेश कुमार श्रेष्ठ',
+                chiefPhone: '०२९–५७०१२१',
+                infoOfficerTitle: 'सूचना अधिकारी',
+                infoOfficerName: 'ई. सीता राई',
+                grievanceOfficerTitle: 'गुनासो सुन्ने अधिकारी',
+                grievanceOfficerName: 'श्री हरि प्रसाद गुरुङ',
+                qaCharter: 'नागरिक बडापत्र',
+                qaCharterSub: 'सेवा प्रवाह मापदण्ड',
+                qaRTI: 'सूचनाको हक',
+                qaRTISub: 'स्वतः प्रकाशन',
+                qaEGP: 'e-GP खरिद पोर्टल',
+                qaEGPSub: 'बोलपत्र / खरिद',
+                qaGrievance: 'हेल्लो सरकार / गुनासो',
+                qaGrievanceSub: 'सुझाव पठाउनुहोस्',
+                qaWUA: 'WUA पोर्टल',
+                qaWUASub: 'जल उपभोक्ता संस्था',
+                qaHydrology: 'जलसतह सूचना',
+                qaHydrologySub: 'नदी बहाव अवस्था',
+                tabAll: 'सबै',
+                tabTenders: 'बोलपत्र',
+                tabNotices: 'सूचनाहरू',
+                tabResults: 'नतिजा',
+                tabPublications: 'प्रकाशनहरू',
+                btnView: 'हेर्नुहोस्',
+                aboutHeading: 'आयोजनाको परिचय',
+                aboutDesc: 'सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना, चैनपुर, संखुवासभा ऊर्जा, जलस्रोत तथा सिँचाइ मन्त्रालय अन्तर्गत जलस्रोत तथा सिँचाइ विभाग मातहत सञ्चालित छ । यस आयोजनाले दिगो सतह सिँचाइ प्रणालीको विकास, नदी नियन्त्रण तथा बाढी न्यूनीकरण, र संखुवासभा जिल्लाभर जल उपभोक्ता संस्था (WUA) सुदृढीकरणको कार्य गर्दछ ।',
+                aboutPoint1: 'दिगो पहाडी तथा उपत्यका सिँचाइ प्रणाली',
+                aboutPoint2: 'अरुण, सभा र पिलुवा खोला नदी नियन्त्रण',
+                aboutPoint3: 'सामुदायिक नेतृत्वमा जल व्यवस्थापन',
+                established: 'स्थापना: वि.सं. २०७५',
+                viewCharterLink: 'नागरिक बडापत्र हेर्नुहोस् →',
+                statsHeading: 'आयोजनाको प्रगति तथा प्रमुख सूचकहरू',
+                statsSub: 'आर्थिक वर्ष २०८३/८४ को सारांश — चैनपुर, संखुवासभा',
+                statArea: 'कुल सिँचित क्षेत्रफल (हेक्टर)',
+                statActive: 'चालु आयोजनाहरू',
+                statHouseholds: 'लाभान्वित घरधुरी',
+                statCanals: 'सम्पन्न नहरहरू',
+                charterHeading: 'नागरिक बडापत्र',
+                charterSub: 'सेवा प्रवाहको समयसीमा, आवश्यक कागजात र जिम्मेवार शाखाहरूको विवरण ।',
+                charterSearchPlaceholder: 'सेवा खोज्नुहोस्...',
+                thSN: 'क्र.सं.',
+                thService: 'सेवाको किसिम',
+                thDocs: 'आवश्यक कागजातहरू',
+                thFee: 'दस्तुर / शुल्क',
+                thTime: 'लाग्ने समय',
+                thOfficer: 'जिम्मेवार अधिकारी',
+                formHeading: 'गुनासो / सुझाव तथा सूचना माग फारम',
+                lblName: 'पूरा नाम *',
+                phName: 'आफ्नो पूरा नाम लेख्नुहोस्',
+                lblWard: 'वडा / नगरपालिका *',
+                phWard: 'जस्तै: चैनपुर–४, संखुवासभा',
+                lblPhone: 'फोन नम्बर *',
+                phPhone: '९८XXXXXXXX',
+                lblCategory: 'विषय / वर्ग *',
+                opt1: 'उजुरी / गुनासो',
+                opt2: 'सिँचाइ मर्मत माग',
+                opt3: 'नदी कटान आपतकालीन सूचना',
+                opt4: 'सूचनाको हक सम्बन्धी निवेदन',
+                opt5: 'सामान्य सुझाव',
+                lblMessage: 'सन्देश / विवरण *',
+                phMessage: 'आफ्नो सन्देश स्पष्ट रूपमा लेख्नुहोस्...',
+                btnSubmit: 'निवेदन पठाउनुहोस्',
+                mapHeading: 'कार्यालयको नक्सा',
+                mapPlace: 'चैनपुर, संखुवासभा',
+                mapProvince: 'कोशी प्रदेश, नेपाल',
+                mapBtn: 'गुगल म्यापमा खोल्नुहोस्',
+                ftContactTitle: 'सम्पर्क विवरण',
+                ftHours: 'आइत–बिहि: बिहान १०:०० – बेलुका ५:०० | शुक्र: १०:०० – ३:००',
+                ftLinksTitle: 'महत्वपूर्ण सरकारी लिंकहरू',
+                linkOPMCM: 'प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय',
+                linkMoEWRI: 'ऊर्जा, जलस्रोत तथा सिँचाइ मन्त्रालय',
+                linkDWRI: 'जलस्रोत तथा सिँचाइ विभाग',
+                linkPPMO: 'सार्वजनिक खरिद अनुगमन कार्यालय (e-GP)',
+                linkLaw: 'नेपाल कानून आयोग',
+                ftPortalTitle: 'पोर्टल जानकारी',
+                ftVisitors: 'कुल आगन्तुक',
+                ftUpdated: 'अन्तिम अद्यावधिक',
+                ftUpdatedDate: 'पौष ३, २०८३',
+                ftCopyright: '© २०२६ सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना, चैनपुर, संखुवासभा । सर्वाधिकार सुरक्षित ।',
+                modalHeading: 'कागजात पूर्वावलोकन',
+                modalPublished: 'प्रकाशित मिति:',
+                modalClose: 'बन्द गर्नुहोस्',
+                modalDownload: 'PDF डाउनलोड गर्नुहोस्',
+                toastSwitched: 'भाषा नेपालीमा परिवर्तन गरियो',
+                toastDownload: 'PDF डाउनलोड सुरु भयो!',
+                toastGrievance: 'तपाईंको गुनासो/निवेदन सफलतापूर्वक दर्ता भयो! दर्ता नं.: #CH-83-214',
+                toastSearch: 'खोज नतिजा देखाइँदैछ: '
+            }
+        };
+
+        // Bilingual Notice & Publication Data
+        const noticeItems = [
+            {
+                id: 1, category: 'tenders',
+                tag: { en: 'Tender / e-GP', ne: 'बोलपत्र / e-GP' },
+                title: { en: 'Invitation for Bids: Sabha Khola Irrigation Sub-Project Canal Lining Work', ne: 'बोलपत्र आह्वान: सभा खोला सिँचाइ उप-आयोजना नहर लाइनिङ कार्य' },
+                date: { en: '2083-09-01 BS', ne: '२०८३-०९-०१' },
+                body: {
+                    en: 'Sealed electronic bids are invited from eligible Nepali contractors via PPMO e-GP portal (bolpatra.gov.np) for RCC canal lining and gabion protection works. Deadline: Magh 15, 2083 BS.',
+                    ne: 'योग्य नेपाली निर्माण व्यवसायीहरूबाट सार्वजनिक खरिद अनुगमन कार्यालयको e-GP पोर्टल (bolpatra.gov.np) मार्फत RCC नहर लाइनिङ तथा ग्याबियन संरक्षण कार्यका लागि बोलपत्र आह्वान गरिएको छ । अन्तिम मिति: माघ १५, २०८३ ।'
+                }
+            },
+            {
+                id: 2, category: 'notices',
+                tag: { en: 'Urgent Notice', ne: 'अत्यन्त जरुरी' },
+                title: { en: 'Annual Water User Association (WUA) Registration & Renewal Notice', ne: 'जल उपभोक्ता संस्था (WUA) दर्ता तथा वार्षिक नवीकरण सूचना' },
+                date: { en: '2083-09-02 BS', ne: '२०८३-०९-०२' },
+                body: {
+                    en: 'All registered Water User Associations (WUAs) within Chainpur and surrounding municipalities of Sankhuwasabha are requested to renew their registration and submit annual audit reports before the end of Poush 2083 BS.',
+                    ne: 'चैनपुर तथा संखुवासभा आसपासका नगरपालिकामा दर्ता भएका सम्पूर्ण जल उपभोक्ता संस्था (WUA) हरूलाई पौष मसान्त २०८३ भित्र वार्षिक लेखापरीक्षण प्रतिवेदन सहित नवीकरण गर्न अनुरोध गरिन्छ ।'
+                }
+            },
+            {
+                id: 3, category: 'results',
+                tag: { en: 'Result', ne: 'नतिजा' },
+                title: { en: 'Bid Evaluation Result: Piluwa Khola River Training Package-01', ne: 'बोलपत्र मूल्याङ्कन नतिजा: पिलुवा खोला नदी नियन्त्रण प्याकेज–०१' },
+                date: { en: '2083-08-25 BS', ne: '२०८३-०८-२५' },
+                body: {
+                    en: 'Following technical and financial evaluation under Contract ID DWRI/IWRMP-CH/NCB-02/2083-84, the notice of intent to award the contract has been published.',
+                    ne: 'ठेक्का नं. DWRI/IWRMP-CH/NCB-02/2083-84 अन्तर्गत प्राविधिक तथा आर्थिक मूल्याङ्कन सम्पन्न गरी आशयपत्रको सूचना प्रकाशन गरिएको छ ।'
+                }
+            },
+            {
+                id: 4, category: 'publications',
+                tag: { en: 'Publication', ne: 'प्रकाशन' },
+                title: { en: 'Annual Progress Report FY 2082/83 — Chainpur, Sankhuwasabha', ne: 'वार्षिक प्रगति प्रतिवेदन आ.व. २०८२/८३ — चैनपुर, संखुवासभा' },
+                date: { en: '2083-07-15 BS', ne: '२०८३-०७-१५' },
+                body: {
+                    en: 'Comprehensive report detailing completed irrigation canals, newly irrigated command areas, river training structures, and WUA capacity building.',
+                    ne: 'सम्पन्न सिँचाइ नहर, थप सिँचित क्षेत्रफल, नदी नियन्त्रण संरचना तथा जल उपभोक्ता संस्था क्षमता अभिवृद्धि सम्बन्धी विस्तृत प्रतिवेदन ।'
+                }
+            },
+            {
+                id: 5, category: 'notices',
+                tag: { en: 'Notice', ne: 'सूचना' },
+                title: { en: 'Public Hearing Notice for Chainpur-Siddhakali Canal Rehabilitation', ne: 'चैनपुर–सिद्धकाली नहर मर्मत सम्बन्धी सार्वजनिक सुनुवाइ सूचना' },
+                date: { en: '2083-08-26 BS', ne: '२०८३-०८-२६' },
+                body: {
+                    en: 'A public hearing regarding the ongoing Chainpur-Siddhakali canal lining and intake rehabilitation work will be held on Poush 12, 2083 BS at the Project Office hall.',
+                    ne: 'चैनपुर–सिद्धकाली नहर लाइनिङ तथा मुहान सुधार कार्य सम्बन्धी सार्वजनिक सुनुवाइ पौष १२, २०८३ मा आयोजना कार्यालयको सभाहलमा हुने व्यहोरा जानकारी गराइन्छ ।'
+                }
+            }
+        ];
+
+        // Bilingual Citizen Charter Rows
+        const charterRows = [
+            {
+                sn: { en: '1', ne: '१' },
+                service: { en: 'Irrigation Project Demand Registration', ne: 'सिँचाइ आयोजना माग दर्ता' },
+                docs: { en: 'Ward recommendation, copy of farmer signatures, land map/sketch, citizenship copy.', ne: 'वडा सिफारिस, उपभोक्ता किसानहरूको हस्ताक्षर, नक्सा/स्केच, नागरिकता प्रतिलिपि ।' },
+                fee: { en: 'Free', ne: 'निःशुल्क' },
+                time: { en: 'Same Day / 3 Days (Field check)', ne: 'सोही दिन / ३ दिन (स्थलगत जाँच)' },
+                officer: { en: 'Planning & Technical Branch', ne: 'योजना तथा प्राविधिक शाखा' }
+            },
+            {
+                sn: { en: '2', ne: '२' },
+                service: { en: 'WUA Registration / Renewal', ne: 'जल उपभोक्ता संस्था दर्ता / नवीकरण' },
+                docs: { en: 'WUA Constitution, meeting minutes, executive committee list, citizenship copies.', ne: 'संस्थाको विधान, बैठकको निर्णय, कार्यसमिति विवरण, नागरिकता प्रतिलिपिहरू ।' },
+                fee: { en: 'As per regulation', ne: 'नियमावली अनुसार' },
+                time: { en: '3–5 Working Days', ne: '३–५ कार्यदिन' },
+                officer: { en: 'Institutional Development Unit', ne: 'संस्थागत विकास इकाई' }
+            },
+            {
+                sn: { en: '3', ne: '३' },
+                service: { en: 'River Training / Emergency Gabion Request', ne: 'नदी नियन्त्रण / आपतकालीन ग्याबियन माग' },
+                docs: { en: 'Application from affected community, Municipal/Ward verification, site photographs.', ne: 'प्रभावित समुदायको निवेदन, पालिका/वडा प्रमाणित पत्र, स्थलगत फोटोहरू ।' },
+                fee: { en: 'Free', ne: 'निःशुल्क' },
+                time: { en: 'Immediate Inspection (24–48 hrs)', ne: 'तत्काल निरीक्षण (२४–४८ घण्टा)' },
+                officer: { en: 'River Control Section', ne: 'नदी नियन्त्रण शाखा' }
+            },
+            {
+                sn: { en: '4', ne: '४' },
+                service: { en: 'Right to Information (RTI) Request', ne: 'सूचनाको हक सम्बन्धी निवेदन' },
+                docs: { en: 'Written application specifying requested information, citizenship copy.', ne: 'माग गरिएको सूचना स्पष्ट उल्लेखित निवेदन, नागरिकता प्रतिलिपि ।' },
+                fee: { en: 'Free (first 10 pages)', ne: 'निःशुल्क (प्रथम १० पृष्ठ)' },
+                time: { en: 'Max 15 Days', ne: 'अधिकतम १५ दिन' },
+                officer: { en: 'Information Officer', ne: 'सूचना अधिकारी' }
+            }
+        ];
+
+        let currentLang = 'en';
+        let currentTab = 'all';
+        let showBSOnly = false;
+        let currentSlide = 0;
+
+        // Core Language Switcher
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+            if (!dict) return;
+            document.title = dict.pageTitle;
+
+            // Update active button state
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnNe = document.getElementById('btn-lang-ne');
+            if (lang === 'en') {
+                btnEn.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold transition bg-npRed text-white shadow';
+                btnNe.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold transition text-blue-200 hover:text-white';
+            } else {
+                btnNe.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold transition bg-npRed text-white shadow';
+                btnEn.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold transition text-blue-200 hover:text-white';
+            }
+
+            // Translate all data-i18n text elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            // Translate all data-i18n-placeholder inputs/textareas
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+
+            // Update date display
+            document.getElementById('live-date-display').textContent = showBSOnly ? dict.dateBS : dict.dateFull;
+
+            // Re-render dynamic notices & citizen charter table
+            switchTab(currentTab);
+            renderCharter();
+            showToast(dict.toastSwitched);
+        }
+
+        // Date Toggle
+        function toggleDateFormat() {
+            showBSOnly = !showBSOnly;
+            const dict = translations[currentLang];
+            document.getElementById('live-date-display').textContent = showBSOnly ? dict.dateBS : dict.dateFull;
+        }
+
+        // Accessibility Controls
+        function setFontSize(size) {
+            document.documentElement.classList.remove('font-sm', 'font-md', 'font-lg');
+            document.documentElement.classList.add('font-' + size);
+        }
+        function toggleContrast() {
+            document.documentElement.classList.toggle('high-contrast');
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Hero Slider
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slide-dot');
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((s, i) => {
+                s.classList.toggle('opacity-100', i === currentSlide);
+                s.classList.toggle('opacity-0', i !== currentSlide);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('w-6', i === currentSlide);
+                d.classList.toggle('w-2', i !== currentSlide);
+                d.classList.toggle('bg-white', i === currentSlide);
+                d.classList.toggle('bg-white/50', i !== currentSlide);
+            });
+        }
+        function moveSlide(dir) { showSlide(currentSlide + dir); }
+        function goToSlide(idx) { showSlide(idx); }
+        setInterval(() => moveSlide(1), 6500);
+
+        // Tabs Logic
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === tabKey;
+                btn.classList.toggle('border-npRed', active);
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('text-npBlue', active);
+                btn.classList.toggle('font-bold', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('text-slate-600', !active);
+            });
+
+            const container = document.getElementById('tab-content-list');
+            const filtered = tabKey === 'all' ? noticeItems : noticeItems.filter(i => i.category === tabKey);
+            container.innerHTML = filtered.map(item => `
+                <div onclick="openNoticeModal(${item.id})" class="p-3 hover:bg-blue-50/60 cursor-pointer transition flex items-start justify-between gap-3 rounded-lg">
+                    <div>
+                        <span class="inline-block text-[10px] font-bold uppercase bg-red-50 text-npRed px-1.5 py-0.5 rounded mr-1.5">${item.tag[currentLang]}</span>
+                        <h4 class="inline text-xs sm:text-sm font-semibold text-npBlueDark hover:text-npRed">${item.title[currentLang]}</h4>
+                        <p class="text-[11px] text-slate-500 mt-1"><i class="fa-regular fa-calendar mr-1"></i>${item.date[currentLang]}</p>
+                    </div>
+                    <span class="shrink-0 text-npBlue text-xs font-semibold border border-blue-200 bg-blue-50 px-2.5 py-1 rounded">${translations[currentLang].btnView}</span>
+                </div>
+            `).join('');
+        }
+
+        // Render Citizen Charter Table
+        function renderCharter() {
+            const tbody = document.getElementById('charter-tbody');
+            tbody.innerHTML = charterRows.map(r => `
+                <tr class="hover:bg-blue-50/40">
+                    <td class="p-3 font-medium">${r.sn[currentLang]}</td>
+                    <td class="p-3 font-bold text-npBlueDark">${r.service[currentLang]}</td>
+                    <td class="p-3 text-slate-600">${r.docs[currentLang]}</td>
+                    <td class="p-3"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold text-xs">${r.fee[currentLang]}</span></td>
+                    <td class="p-3 text-slate-700">${r.time[currentLang]}</td>
+                    <td class="p-3 text-slate-700">${r.officer[currentLang]}</td>
+                </tr>
+            `).join('');
+            filterCharter();
+        }
+
+        // Modal Logic
+        function openNoticeModal(id) {
+            const item = noticeItems.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('modal-tag').textContent = item.tag[currentLang];
+            document.getElementById('modal-title').textContent = item.title[currentLang];
+            document.getElementById('modal-date').textContent = `${translations[currentLang].modalPublished} ${item.date[currentLang]}`;
+            document.getElementById('modal-body').textContent = item.body[currentLang];
+            document.getElementById('notice-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('notice-modal').classList.add('hidden');
+        }
+
+        // Charter Filter
+        function filterCharter() {
+            const q = document.getElementById('charter-search').value.toLowerCase();
+            document.querySelectorAll('#charter-tbody tr').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        }
+
+        // Search Handler
+        function handleSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('global-search').value.trim();
+            if (!q) return;
+            showToast(`${translations[currentLang].toastSearch}"${q}"`);
+            document.getElementById('charter-search').value = q;
+            filterCharter();
+            document.getElementById('charter').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Grievance Form
+        function submitGrievance(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast(translations[currentLang].toastGrievance);
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 3600);
+        }
+
+        // Animated Counters
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'), 10);
+                const suffix = el.getAttribute('data-suffix') || '';
+                let count = 0;
+                const step = Math.max(1, Math.ceil(target / 40));
+                const timer = setInterval(() => {
+                    count += step;
+                    if (count >= target) {
+                        el.textContent = target.toLocaleString() + suffix;
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = count.toLocaleString() + suffix;
+                    }
+                }, 30);
+            });
+        }
+
+        // Init on Load
+        window.addEventListener('DOMContentLoaded', function () {
+            switchTab('all');
+            renderCharter();
+            animateCounters();
+        });
+    </script>
+</body>
+</html>
