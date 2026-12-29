@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Staff Directory | IWRMP, Chainpur</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Directory | Irrigation and Water Resources Management Project, Chainpur</title>
 <style>
-body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#fff;color:#1a2433}
-.sd-top{background:#0b3d75;color:#fff;text-align:center;padding:16px}
-.sd-top a{color:#fff}
-</style>
-</head>
-<body>
-<header class="sd-top">
-  <div>Government of Nepal<br>Ministry of Energy, Water Resources and Irrigation<br>Department of Water Resources and Irrigation</div>
-  <h1>Irrigation and Water Resources Management Project</h1>
-  <div>Chainpur, Sankhuwasabha</div>
-  <p><a href="index.html">Home</a></p>
-</header>
-
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;background:#f3f6fa;color:#1a2433;line-height:1.55}
+a{color:#0b4a8f}.w{max-width:1150px;margin:auto;padding:0 16px}
+.tool{background:#08294f;color:#fff;font-size:.85em}.tool .w{display:flex;gap:8px;justify-content:flex-end;padding:6px 16px}
+.tool button,.mb{background:none;border:1px solid #fff8;color:#fff;border-radius:3px;cursor:pointer;font:inherit;padding:2px 9px}
+.head{background:#fff;border-bottom:4px solid #c8102e}.head .w{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:center;padding:14px 16px}
+.head img{width:clamp(48px,10vw,95px)}.head h1{margin:4px 0;color:#0b3d75;font-size:clamp(1.1rem,3vw,1.9rem)}.head .g{color:#c8102e;font-weight:600;font-size:.9em}
+nav{background:#0b3d75;position:sticky;top:0;z-index:5}nav ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap}
+nav li{position:relative}nav li>a{display:block;color:#fff;text-decoration:none;padding:11px 14px}nav li:hover,nav li:focus-within,nav .on{background:#c8102e}
+nav li div{display:none;position:absolute;left:0;top:100%;background:#fff;min-width:240px;box-shadow:0 6px 16px #0003}
+nav li:hover div,nav li:focus-within div{display:block}nav div a{display:block;padding:9px 14px;text-decoration:none;border-bottom:1px solid #eee}
+.mb{display:none;margin:8px 16px}.alert{background:#fff4d6;border-bottom:1px solid #e8c766;padding:7px 0}.alert b{color:#c8102e;margin-right:12px}
+main{min-height:45vh}h2{color:#0b3d75;border-left:5px solid #c8102e;padding-left:10px}
+footer{background:#08294f;color:#e6edf7;margin-top:36px;padding-top:12px}footer a{color:#bcd8ff}footer h3{font-size:1.05rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}iframe{width:100%;height:220px;border:0}
+.copy{text-align:center;border-top:1px solid #fff3;margin-top:18px;padding:12px;font-size:.85em}
+html.hc body,html.hc body *{background-color:#000!important;color:#fff!important;border-color:#fff!important}html.hc a{color:#ff0!important}
+@media(max-width:800px){.mb{display:block}nav ul{display:none}nav.open ul{display:block;max-height:75vh;overflow:auto}nav li div,nav li:hover div{display:block;position:static;box-shadow:none}}
+</style></head><body>
+<div class="tool"><div class="w"><button id="s1" aria-label="Smaller text">A-</button><button id="s0">A</button><button id="s2" aria-label="Larger text">A+</button><button id="hc"><span data-np="कन्ट्रास्ट">Contrast</span></button><button id="en">English</button><button id="ne">नेपाली</button></div></div>
+<header class="head"><div class="w"><img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" alt="Emblem of Nepal"><div>
+<div class="g"><span data-np="नेपाल सरकार">Government of Nepal</span><br><span data-np="ऊर्जा, जलस्रोत तथा सिँचाइ मन्त्रालय">Ministry of Energy, Water Resources and Irrigation</span><br><span data-np="जलस्रोत तथा सिँचाइ विभाग">Department of Water Resources and Irrigation</span></div>
+<h1 data-np="सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना">Irrigation and Water Resources Management Project</h1><div data-np="चैनपुर, संखुवासभा, नेपाल">Chainpur, Sankhuwasabha, Nepal</div></div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg" alt="Flag of Nepal" style="width:clamp(36px,7vw,65px)"></div></header>
+<nav><button class="mb">☰ <span data-np="मेनु">Menu</span></button><ul class="w"><li class=""><a href="index.html#home" data-np="गृहपृष्ठ">Home</a></li><li class="on"><a href="index.html#about" data-np="हाम्रो बारेमा">About Us</a><div><a href="index.html#about" data-np="परिचय">Introduction</a><a href="index.html#officials" data-np="संगठन">Organization</a><a href="staff.html" data-np="कर्मचारी विवरण">Staff Directory</a></div></li><li class=""><a href="index.html#stats" data-np="आयोजनाहरू">Projects</a><div><a href="index.html#notices" data-np="चालु आयोजना">Ongoing Projects</a><a href="index.html#stats" data-np="सम्पन्न आयोजना">Completed Projects</a><a href="index.html#notices" data-np="वार्षिक कार्यक्रम तथा बजेट">Annual Program & Budget</a><a href="index.html#notices" data-np="नदी नियन्त्रण कार्य">River Training Works</a><a href="index.html#notices" data-np="सिँचाइ आयोजना">Irrigation Projects</a></div></li><li class=""><a href="index.html#notices" data-np="सूचना तथा बोलपत्र">Notices & Tenders</a><div><a href="index.html#notices" data-np="हालका सूचना">Recent Notices</a><a href="index.html#notices" data-np="बोलपत्र आह्वान / ई-जीपी">Bid Invitations / e-GP</a><a href="index.html#notices" data-np="नतिजा तथा स्वीकृति">Results & Awards</a></div></li><li class=""><a href="index.html#notices" data-np="डाउनलोड">Downloads</a><div><a href="index.html#notices" data-np="ऐन तथा नियमावली">Acts & Regulations</a><a href="index.html#notices" data-np="निवेदन ढाँचा">Application Forms</a><a href="index.html#notices" data-np="वार्षिक प्रतिवेदन">Annual Reports</a></div></li><li class=""><a href="index.html#charter" data-np="नागरिक बडापत्र">Citizen Charter</a></li><li class=""><a href="index.html#contact" data-np="गुनासो">Grievance</a></li><li class=""><a href="index.html#footer-contact" data-np="सम्पर्क">Contact</a></li></ul></nav>
+<div class="alert"><div class="w"><b data-np="अत्यन्त जरुरी सूचना">URGENT NOTICE</b><a href="index.html#notices" data-np="हालका सूचना तथा बोलपत्र हेर्नुहोस्">See recent notices and tenders</a></div></div>
+<main>
 <!-- STAFF DIRECTORY START (copy from here into your template) -->
 <style>
 .sd{max-width:1100px;margin:24px auto;padding:0 16px}
@@ -30,11 +40,11 @@ body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background
 .sd-noimg{display:flex;align-items:center;justify-content:center;background:#e2e8f0;font-weight:700}
 </style>
 <section class="sd">
-  <h2>Staff Directory (कर्मचारी विवरण)</h2>
+  <h2 data-np="कर्मचारी विवरण">Staff Directory</h2>
   <input id="sd-search" type="search" placeholder="Search by name, position or section" aria-label="Search staff">
   <div class="sd-scroll">
     <table>
-      <thead><tr><th>SN</th><th>Photo</th><th>Name</th><th>Position</th><th>Level</th><th>Section</th><th>Responsibility</th><th>Phone</th><th>Email</th></tr></thead>
+      <thead><tr><th data-np="क्र.सं.">SN</th><th data-np="फोटो">Photo</th><th data-np="नाम">Name</th><th data-np="पद">Position</th><th data-np="तह">Level</th><th data-np="शाखा">Section</th><th data-np="जिम्मेवारी">Responsibility</th><th data-np="फोन">Phone</th><th data-np="इमेल">Email</th></tr></thead>
       <tbody id="sd-body"></tbody>
     </table>
   </div>
@@ -64,7 +74,7 @@ body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background
   function render(query) {
     body.textContent = "";
     STAFF_LIST.forEach(function (s, i) {
-      const text = [s.name, s.nameNp, s.position, s.section, s.duty].join(" ").toLowerCase();
+      const text = [s.name, s.nameNp, s.position, s.positionNp, s.section, s.duty, s.dutyNp].join(" ").toLowerCase();
       if (!text.includes(query)) return;
       const row = body.insertRow();
       cell(row, String(i + 1));
@@ -77,22 +87,40 @@ body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background
         pic = img;
       }
       cell(row, pic);
-      const nameCell = cell(row, s.name);
-      if (s.nameNp) nameCell.append(document.createElement("br"), s.nameNp);
-      [s.position, s.level, s.section, s.duty].forEach(v => cell(row, v));
+      const np = document.documentElement.lang === "ne";
+      const v2 = k => (np && s[k + "Np"]) || s[k];
+      cell(row, v2("name"));
+      [v2("position"), v2("level"), v2("section"), v2("duty")].forEach(v => cell(row, v));
       cell(row, link("tel:", s.phone));
       cell(row, link("mailto:", s.email));
     });
     if (!body.rows.length) {
       const td = body.insertRow().insertCell();
       td.colSpan = 9;
-      td.textContent = "No staff found.";
+      td.textContent = document.documentElement.lang === "ne" ? "कर्मचारी भेटिएन।" : "No staff found.";
     }
   }
   document.getElementById("sd-search").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+  document.addEventListener("langchange", () => render(document.getElementById("sd-search").value.trim().toLowerCase()));
   render("");
 })();
 </script>
-<!-- STAFF DIRECTORY END -->
-</body>
-</html>
+</main>
+<footer id="footer-contact"><div class="w cols">
+<div><h3 data-np="सम्पर्क जानकारी">Contact Information</h3><div data-np="सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना">Irrigation and Water Resources Management Project</div><div data-np="चैनपुर, संखुवासभा, नेपाल">Chainpur, Sankhuwasabha, Nepal</div><div><a href="tel:029590082">029-590082</a></div><div data-np="सोमबार–शुक्रबार: बिहान १०:०० – साँझ ५:००">Mon–Fri: 10:00 AM – 5:00 PM</div></div>
+<div><h3 data-np="महत्वपूर्ण सरकारी लिङ्कहरू">Important Government Links</h3><ul><li><a href="https://opmcm.gov.np" target="_blank" rel="noopener">OPMCM (Office of the PM)</a></li><li><a href="https://moewri.gov.np" target="_blank" rel="noopener">MoEWRI Nepal</a></li><li><a href="https://dwri.gov.np" target="_blank" rel="noopener">Department of Water Resources &amp; Irrigation</a></li><li><a href="https://bolpatra.gov.np" target="_blank" rel="noopener">PPMO / e-GP Portal (Bolpatra)</a></li><li><a href="https://lawcommission.gov.np" target="_blank" rel="noopener">Nepal Law Commission</a></li><li><a href="https://gunaso.opmcm.gov.np/" target="_blank" rel="noopener">Hello Sarkar / Gunaso</a></li><li><a href="https://hydrology.gov.np" target="_blank" rel="noopener">Hydrology River Water Levels</a></li></ul></div>
+<div><h3 data-np="कार्यालयको नक्सा">Office Location Map</h3><iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q=27.289300780687082,87.31030474561678&amp;z=14&amp;output=embed"></iframe><a href="https://maps.app.goo.gl/BUkctJF6fnkVoCUVA" data-np="गुगल म्यापमा खोल्नुहोस्">Open in Google Maps</a> | <a href="https://www.facebook.com/profile.php?id=61577790824525">Facebook</a></div></div>
+<div class="copy"><div data-np="अन्तिम अद्यावधिक: २०८३ पुष ३">Last Updated: Poush 3, 2083 BS</div><div data-np="© २०२६ सिँचाइ तथा जलस्रोत व्यवस्थापन आयोजना, चैनपुर, संखुवासभा। सर्वाधिकार सुरक्षित।">© 2026 Irrigation and Water Resources Management Project, Chainpur, Sankhuwasabha. All Rights Reserved.</div></div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s), root=document.documentElement;
+let size=100;
+const set=n=>{size=Math.min(130,Math.max(85,n));root.style.fontSize=size+"%";};
+$("#s1").onclick=()=>set(size-10);$("#s0").onclick=()=>set(100);$("#s2").onclick=()=>set(size+10);
+$("#hc").onclick=()=>root.classList.toggle("hc");
+$(".mb").onclick=()=>$("nav").classList.toggle("open");
+function lang(l){root.lang=l;document.querySelectorAll("[data-np]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=l==="ne"?e.dataset.np:e.dataset.en;});
+$("#sd-search").placeholder=l==="ne"?"नाम, पद वा शाखा खोज्नुहोस्":"Search by name, position or section";document.dispatchEvent(new Event("langchange"));}
+$("#en").onclick=()=>lang("en");$("#ne").onclick=()=>lang("ne");
+})();
+</script></body></html>
