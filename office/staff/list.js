@@ -40,7 +40,7 @@ const STAFF_LIST = [
 	position: "Sub-Engineer", positionNp: "सब-इन्जिनियर",
 	level: "Non-Gazetted First Class", levelNp: "राजपत्र अनंकित प्रथम श्रेणी",
     section: "Technical", sectionNp: "प्राविधिक",
-	duty: "Administration Additional", dutyNp: "प्रसाशन थप",
+	duty: "Administration Additional", dutyNp: "प्रशासन थप",
 	phone: "9746961167", email: "", photo: "pradhan.jpg" },
 	
   { name: "", nameNp: "",
