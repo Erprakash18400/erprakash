@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Directory | IWRMP, Chainpur</title>
+<style>
+body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#fff;color:#1a2433}
+.sd-top{background:#0b3d75;color:#fff;text-align:center;padding:16px}
+.sd-top a{color:#fff}
+</style>
+</head>
+<body>
+<header class="sd-top">
+  <div>Government of Nepal<br>Ministry of Energy, Water Resources and Irrigation<br>Department of Water Resources and Irrigation</div>
+  <h1>Irrigation and Water Resources Management Project</h1>
+  <div>Chainpur, Sankhuwasabha</div>
+  <p><a href="index.html">Home</a></p>
+</header>
+
+<!-- STAFF DIRECTORY START (copy from here into your template) -->
+<style>
+.sd{max-width:1100px;margin:24px auto;padding:0 16px}
+.sd input{width:100%;max-width:360px;padding:9px;margin-bottom:12px;font:inherit;box-sizing:border-box}
+.sd-scroll{overflow-x:auto}
+.sd table{width:100%;border-collapse:collapse;font-size:.95em;background:#fff;color:#1a2433}
+.sd th,.sd td{border:1px solid #cbd5e1;padding:8px;text-align:left;vertical-align:middle}
+.sd th{background:#0b3d75;color:#fff}
+.sd img,.sd-noimg{width:64px;height:76px;object-fit:cover;border-radius:4px}
+.sd-noimg{display:flex;align-items:center;justify-content:center;background:#e2e8f0;font-weight:700}
+</style>
+<section class="sd">
+  <h2>Staff Directory (कर्मचारी विवरण)</h2>
+  <input id="sd-search" type="search" placeholder="Search by name, position or section" aria-label="Search staff">
+  <div class="sd-scroll">
+    <table>
+      <thead><tr><th>SN</th><th>Photo</th><th>Name</th><th>Position</th><th>Level</th><th>Section</th><th>Responsibility</th><th>Phone</th><th>Email</th></tr></thead>
+      <tbody id="sd-body"></tbody>
+    </table>
+  </div>
+</section>
+<script src="list.js"></script>
+<script>
+(function () {
+  const body = document.getElementById("sd-body");
+  function cell(row, content) {
+    const td = row.insertCell();
+    td.append(content || "-");
+    return td;
+  }
+  function link(href, text) {
+    if (!text) return "";
+    const a = document.createElement("a");
+    a.href = href + text;
+    a.textContent = text;
+    return a;
+  }
+  function initials(name) {
+    const d = document.createElement("div");
+    d.className = "sd-noimg";
+    d.textContent = name.replace(/^(Er|Mr|Mrs|Ms|Dr)\.\s*/, "").split(" ").map(w => w[0]).join("").slice(0, 3);
+    return d;
+  }
+  function render(query) {
+    body.textContent = "";
+    STAFF_LIST.forEach(function (s, i) {
+      const text = [s.name, s.nameNp, s.position, s.section, s.duty].join(" ").toLowerCase();
+      if (!text.includes(query)) return;
+      const row = body.insertRow();
+      cell(row, String(i + 1));
+      let pic = initials(s.name);
+      if (s.photo) {
+        const img = new Image();
+        img.alt = s.name;
+        img.onerror = () => img.replaceWith(initials(s.name));
+        img.src = s.photo;
+        pic = img;
+      }
+      cell(row, pic);
+      const nameCell = cell(row, s.name);
+      if (s.nameNp) nameCell.append(document.createElement("br"), s.nameNp);
+      [s.position, s.level, s.section, s.duty].forEach(v => cell(row, v));
+      cell(row, link("tel:", s.phone));
+      cell(row, link("mailto:", s.email));
+    });
+    if (!body.rows.length) {
+      const td = body.insertRow().insertCell();
+      td.colSpan = 9;
+      td.textContent = "No staff found.";
+    }
+  }
+  document.getElementById("sd-search").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+  render("");
+})();
+</script>
+<!-- STAFF DIRECTORY END -->
+</body>
+</html>
